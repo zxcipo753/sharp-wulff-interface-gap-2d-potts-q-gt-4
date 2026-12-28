@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+type: software
+title: "Exact Two-Sided Spectral Gap Rate Identity for Critical Planar Potts Dynamics (q > 4)"
+message: "Please cite the preprint for the mathematical results and this software release for the finite verification code."
+version: "1.0.0"
+date-released: "2026-12-28"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+abstract: >-
+  A standalone Python program checks finite identities and inequalities
+  used in the analysis of critical planar Potts and random-cluster dynamics.
+  It uses exact arithmetic for winding ranks, transfer matrices, boundary
+  wiring, spin comparisons and the survival probabilities of killed chains.
+keywords:
+  - Potts model
+  - random-cluster model
+  - spectral gap
+  - exact enumeration
+  - Markov chains
+preferred-citation:
+  type: unpublished
+  title: "Exact Two-Sided Spectral Gap Rate Identity for Critical Planar Potts Dynamics (q > 4)"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  date-published: "2026-12-28"
+  year: 2026
+  notes: "Preprint"

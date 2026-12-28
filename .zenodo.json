@@ -1,0 +1,27 @@
+{
+  "title": "Exact Two-Sided Spectral Gap Rate Identity for Critical Planar Potts Dynamics (q > 4)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "For every real q > 4, we prove that the logarithm of the inverse spectral gap of critical random-cluster heat bath on the square torus, divided by the side length, converges to the axial inverse connectivity length of the infinite free state. The limit is zero in squares with free or wired boundary. The same rates hold for worst-case total variation mixing times and, for integer q > 4, for single-spin heat bath and Swendsen–Wang dynamics. The torus rate is twice the dimensionless order–disorder surface tension. The lower bound follows by estimating the probability of losing transverse barriers. For the upper bound we construct resampling paths that create a winding barrier and move it across the torus. In a free square we also determine the cost of a prescribed convex droplet. As the relative width of the surrounding tube tends to zero after the volume limit, the logarithmic rate of the mean first-visit time equals half the perimeter in the free connectivity norm.",
+  "keywords": [
+    "Potts model",
+    "random-cluster model",
+    "spectral gap",
+    "mixing time",
+    "surface tension",
+    "Wulff shape"
+  ],
+  "language": "eng"
+}

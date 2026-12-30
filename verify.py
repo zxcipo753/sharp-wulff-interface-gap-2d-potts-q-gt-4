@@ -95,11 +95,31 @@ def test_torus(w, h):
         return k
     total = 1 << len(edges)
     counts = [0]*3
+    masses = [0]*3  # q = 25/4, scaled by 2**(4*n)
+    ranks = bytearray(total)
+    powers = bytearray(total)
+    dual_powers = bytearray(total)
     for m in range(total):
         k, r = rank_and_k(m)
         ks = components((total-1) ^ m)
         assert ks == 1 + bin(m).count("1") - n + k - r
         counts[r] += 1
+        power = bin(m).count('1') + 2*k
+        ranks[m], powers[m] = r, power
+        dual_powers[m] = 2*n-bin(m).count("1")+2*ks
+        masses[r] += 5**power << (4*n-power)
+    # Check the local odds around all rank-zero configurations whose
+    # one-edge neighbors still have rank zero, as in the exit argument.
+    interior = 0
+    for m, r in enumerate(ranks):
+        if r or any(ranks[m ^ (1 << j)] for j in range(2*n)):
+            continue
+        interior += 1
+        for j in range(2*n):
+            t = m ^ (1 << j)
+            assert powers[t]-powers[m] == dual_powers[t]-dual_powers[m]
+    assert interior > 0
+    assert 4*masses[2] == 25*masses[0]
     assert counts[0] == counts[2] and all(counts)
     print("torus %dx%d, ranks 0,1,2" % (w, h), counts)
 
@@ -166,7 +186,7 @@ def strip(d, h, caps=False):
 
 def enum_graph(n, edges, wire_groups, v, prune=True):
     # Sum over subsets by merging equal partitions of remaining vertices.
-    # Variable elimination is independent of the transfer in section 5.3.
+    # Variable elimination is independent of the transfer in Appendix A.
     q = v*v
     init = tuple(range(n))
     for group in wire_groups:
@@ -217,6 +237,7 @@ def test_pressures(v):
         z10 = Z(d, h, "10", v)
         tr = trace_transfer(d, h, v)
         assert 0 < tr <= z11
+        assert Z(d, 2*h, "11", v) <= z11*z11
         dual = Z(d+1, h, "sep", v)*q/(1+v)**(2*h)
         assert z00 == v**(h-2)*dual
         # Splitting the base multiplies the weight on avoidance by q.
@@ -369,6 +390,63 @@ def test_join_loss():
     print("overlap component inequality, 65536 patterns, maximum loss", maxloss)
 
 
+def test_active_components():
+    """Compare full forms on a triangle, including a possible wired vertex."""
+    edges = ((0, 1), (1, 2), (2, 0))
+    states = range(8)
+    def component_ids(x):
+        part = (0, 1, 2)
+        for j, (a, b) in enumerate(edges):
+            if x >> j & 1:
+                part = merge(part, a, b)
+        return part
+
+    def check_psd(mat):
+        # Eliminate exact pivots, allowing zero rows.
+        assert mat == list(map(list, zip(*mat)))
+        while mat:
+            row, rest = mat[0], mat[1:]
+            if row[0] == 0:
+                assert not any(row)
+                mat = [r[1:] for r in rest]
+            else:
+                assert row[0] > 0
+                mat = [[a-b*r[0]/row[0] for a, b in zip(r[1:], row[1:])]
+                       for r in rest]
+
+    parts = [component_ids(x) for x in states]
+    for v, active in ((F(2), 4), (F(5, 2), 1), (F(5, 2), 2), (F(3), 1)):
+        q = v*v
+        p = v/(1+v)
+        weights = [v**bin(x).count("1")*q**len(set(parts[x])) for x in states]
+        hb, cm = ([[F(0) for _ in states] for _ in states] for _ in range(2))
+        for x in states:
+            for i in range(3):
+                y = x ^ (1 << i)
+                for z in (x, y):
+                    hb[x][z] += weights[z]/(weights[x]+weights[y])/3
+            for labels in it.product(range(active+1), repeat=len(set(parts[x]))):
+                mass = (q-active)**labels.count(0)/q**len(labels)
+                vertex = [labels[j] for j in parts[x]]
+                free = sum(1 << i for i, (a, b) in enumerate(edges)
+                           if vertex[a] and vertex[a] == vertex[b])
+                for y in states:
+                    if (x ^ y) & ~free:
+                        continue
+                    cm[x][y] += (mass*p**bin(y & free).count("1")
+                                 * (1-p)**bin(~y & free).count("1"))
+            assert sum(hb[x]) == sum(cm[x]) == 1
+
+        def form(kernel):
+            return [[weights[x]*(int(x == y)-kernel[x][y])
+                     for y in states] for x in states]
+        local, cluster = form(hb), form(cm)
+        for a, b in ((-active/(q*v), 1), (3*active/q, -1)):
+            check_psd([[a*local[i][j]+b*cluster[i][j] for j in states]
+                       for i in states])
+    print("active-component and heat-bath forms on a triangle passed")
+
+
 def test_spin_indicators():
     # q=9, v=3. A path, plus three fixed leaves, one at each site.
     # Enumerate its spin weights for every equality type of leaf colors.
@@ -484,10 +562,13 @@ def test_free_square():
     edges = list(zip(outer, outer[1:]+outer[:1]))+[(4, j) for j in (1, 3, 5, 7)]
     edge_index = {frozenset(e): i for i, e in enumerate(edges)}
     face_bits = []
+    alt = []
     for z in (0, 1, 3, 4):
         corners = (z, z+1, z+4, z+3)
         face_bits.append(sum(1 << edge_index[frozenset(e)] for e in
                              zip(corners, corners[1:]+corners[:1])))
+        alt.append(tuple(sum(1 << edge_index[frozenset((corners[i], corners[(i+1) % 4]))]
+                             for i in (j, j+2)) for j in (0, 1)))
     for v in (F(2), F(5, 2), F(3)):
         q = v*v
         outside = nested = total = little = 0
@@ -498,7 +579,8 @@ def test_free_square():
                     p = merge(p, a, b)
             k, size = len(set(p)), bin(mask).count("1")
             bad = sum(0 < mask & bits < bits for bits in face_bits)
-            assert 24*(9-k)-12*size >= bad
+            alternating = sum((mask & bits) in pair for bits, pair in zip(face_bits, alt))
+            assert 4*(9-k)-2*size >= bad+alternating
             weight = v**size * q**k
             total += weight
             if mask & 255 == 255:
@@ -533,7 +615,7 @@ def test_killed_mean():
 
 
 def test_nonzero_residual():
-    """Kill a reversible three-state path at its third state (Section 11.4)."""
+    """Kill a reversible three-state path at its third state (Sections 10 and 11)."""
     p, r = F(1, 8), F(1, 4)
     for n in (1, 2, 5, 17, 100, 10007, 10**6):
         a = F(n, n+1)
@@ -568,13 +650,32 @@ def test_nonzero_residual():
     print("killed path survival and means passed (positive residual weight)")
 
 
+def test_bad_face_rows():
+    # Count the ordinary and alternating patterns separately.
+    for bottom in (0, 1):
+        for left, right in it.product((0, 1), repeat=2):
+            simple = alt = 0
+            for top in (0, 1):
+                if left == right == top == bottom:
+                    continue
+                if left == right and top == bottom:
+                    alt += 1
+                else:
+                    simple += 1
+            assert simple == 1 + (left != right)
+            assert alt == int(left == right != bottom)
+    print("weighted bad-face row matrices passed")
+
+
 def main():
+    test_bad_face_rows()
     test_block_lemma()
     test_free_square()
     test_killed_mean()
     test_nonzero_residual()
     test_site_barriers()
     test_spin_indicators()
+    test_active_components()
     test_avoidance()
     for v in (F(2), F(5, 2), F(3)):
         test_pressures(v)

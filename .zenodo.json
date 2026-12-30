@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,7 +14,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "For every real q > 4, we prove that the logarithm of the inverse spectral gap of critical random-cluster heat bath on the square torus, divided by the side length, converges to the axial inverse connectivity length of the infinite free state. The limit is zero in squares with free or wired boundary. The same rates hold for worst-case total variation mixing times and, for integer q > 4, for single-spin heat bath and Swendsen–Wang dynamics. The torus rate is twice the dimensionless order–disorder surface tension. The lower bound follows by estimating the probability of losing transverse barriers. For the upper bound we construct resampling paths that create a winding barrier and move it across the torus. In a free square we also determine the cost of a prescribed convex droplet. As the relative width of the surrounding tube tends to zero after the volume limit, the logarithmic rate of the mean first-visit time equals half the perimeter in the free connectivity norm.",
+  "description": "The revised source identifies the logarithmic inverse-gap rate at the critical point for every real q > 4 for single-edge random-cluster heat bath and Chayes–Machta dynamics, and at integer q > 4 for single-spin heat bath and Swendsen–Wang. On rectangular tori of bounded aspect ratio the rate per shorter side is the axial inverse connectivity length of the infinite free state, twice the dimensionless order–disorder tension. In free or wired rectangles the rate is zero. The corresponding worst-case mixing rates hold at fixed tolerances below q/(q+1) on the torus and below one in rectangles. The revision adds exit laws for torus barrier events, the common rate of the first q positive single-spin eigenvalues of I minus the transition kernel, and the first-visit exponent for prescribed convex droplets in shrinking relative tubes of diverging lattice width. The accompanying PDF is the first-release text. Correspondence with Qian Peng at qianpeng@student.unimelb.edu.au.",
   "keywords": [
     "Potts model",
     "random-cluster model",

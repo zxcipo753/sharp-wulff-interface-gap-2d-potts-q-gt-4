@@ -44,7 +44,9 @@
 \setcounter{secnumdepth}{2}
 \theoremstyle{definition}
 \newtheorem{theorem}{Theorem}
-\newtheorem*{striplemma}{Strip lemma}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
 \newcommand{\step}[1]{\par\addvspace{.7\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}
 \DeclareMathOperator{\gap}{gap}
 \DeclareMathOperator{\Var}{Var}
@@ -62,18 +64,23 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For every real \(q>4\), we prove that the logarithm of the inverse spectral
-gap of critical random-cluster heat bath on the square torus, divided by the
-side length, converges to the axial inverse connectivity length \(m\) of
-the infinite free state. The limit is zero in squares with free or wired
-boundary. The same rates hold for worst-case mixing times and, for integer
-\(q>4\), for single-spin heat bath and Swendsen--Wang dynamics. A winding
-strip has two order--disorder interfaces, each with dimensionless tension
-\(m/2\). We obtain the matching dynamical bounds by estimating the loss
-of transverse barriers and constructing paths that move a barrier across
-the system. In a free square, a prescribed convex droplet has a mean
-first-visit time whose exponential rate is half its anisotropic perimeter,
-in the limit of vanishing relative tube width.
+For every real \(q>4\), the inverse spectral gap of critical random-cluster
+heat bath and Chayes--Machta dynamics on a square torus of side \(L\) is
+\(\exp\{mL+o(L)\}\), where \(m\) is the axial inverse connectivity length
+in the infinite free state. The same rate holds for single-spin heat bath
+and Swendsen--Wang dynamics at integer \(q>4\), and for worst-case mixing
+at fixed \(0<\epsilon<q/(q+1)\). Free and wired squares have rate zero
+for every fixed \(0<\epsilon<1\).
+The torus rate is twice the dimensionless order--disorder tension.
+Once a winding barrier is created, moving it costs only a
+subexponential factor. We obtain exponential exit laws from torus
+barrier events under conditional equilibrium. For single-spin heat
+bath the first \(q\) positive eigenvalues of \(I-P\) on the torus
+are \(e^{-mL+o(L)}\).
+In a free square the mean first-visit time from stationarity for a
+prescribed convex droplet has logarithmic rate equal to half its
+anisotropic perimeter, for shrinking relative tubes whose lattice
+widths tend to infinity.
 \end{abstract}
 
 \section{Main results}\label{sec:results}
@@ -96,11 +103,12 @@ Section~\ref{sec:connections} proves existence of the limit.
 Section~\ref{sec:tension} relates \(m\) to boundary partition functions.
 
 \begin{theorem}[Spectral gap and mixing time]\label{thm:main}
-Fix real \(q>4\) and \(0<\epsilon<1/2\). Consider random single-edge
-heat bath on the nearest-neighbor square torus of period \(L\), or on
-a square of side \(L\) with free or wired boundary. For integer \(q>4\)
-also consider random single-spin heat bath and Swendsen--Wang dynamics.
-For each of these chains,
+Fix real \(q>4\). Consider random single-edge heat bath and Chayes--Machta
+dynamics at \(p\) on a square torus of period \(L\) or in a square of side
+\(L\) with free or wired boundary. For integer \(q>4\) include random
+single-spin heat bath and Swendsen--Wang dynamics at \(\beta_c\).
+For fixed \(0<\epsilon<q/(q+1)\) on the torus and \(0<\epsilon<1\) in the
+squares,
 \begin{equation}\label{eq:rate}
  \lim_{L\to\infty}\frac{\log \gap^{-1}}{L}
  =\lim_{L\to\infty}\frac{\log t_{\mathrm{mix}}(\epsilon)}{L}
@@ -110,6 +118,8 @@ For each of these chains,
  0    &\text{in either square}.
  \end{cases}
 \end{equation}
+The same assertions hold for rectangles and rectangular tori of bounded
+aspect ratio, with \(L\) the shorter side.
 \end{theorem}
 
 The gap is the Poincar\'e gap of \(I-P\). We count one update per
@@ -118,17 +128,23 @@ mixing. A wired spin boundary fixes the entire perimeter to one prescribed
 color. The wired cluster keeps that color in the joint spin--bond law.
 Edges along the fixed perimeter may be omitted or retained with independent
 bond variables. A bounded shift of the side length does not change the
-estimates.
+estimates. In a Chayes--Machta step mark each component independently
+with probability \(1/q\), including a wired component. Refresh all edges
+with both ends marked as independent Bernoulli \(p\) variables.
+Section~\ref{sec:mixing} also treats cylinders.
 
 \step{The critical point and the mass}
 The choice of \(p\) above is the self-dual critical point
-\cite{beffara}. Gheissari and Lubetzky \cite{mixing} proved exponential
-slowdown on the torus in the phase-coexistence regime and obtained
-subexponential bounds for several box dynamics at large \(q\).
-Equation~\eqref{eq:rate} identifies the coefficient of \(L\) in the
-logarithm. The argument uses the specified odds directly and covers
-\(m=0\) as well. It requires neither a threshold theorem nor a formula
-for \(m\).
+\cite[Theorem~1]{beffara}. Gheissari and Lubetzky
+\cite[Theorems~2 and 3, Remark~1.1]{mixing} proved an exponential lower
+bound on relaxation times on the torus throughout the discontinuous
+regime. For sufficiently large \(q\) they obtained the stronger scale
+\(\exp(L^{o(1)})\) as an upper bound for FK heat bath, Chayes--Machta
+and Swendsen--Wang in free or wired boxes. Their subsequent work
+\cite[Theorems~1--3]{boundary} distinguishes fast and slow boundary
+geometries at large \(q\). Here we determine the coefficient of \(L\)
+in the logarithm throughout \(q>4\), including for single-spin dynamics.
+The argument for the identity also covers \(m=0\) and uses no formula for \(m\).
 
 For strict positivity over the full range \(q>4\) we use the free-state
 decay theorem of Duminil-Copin, Gagnebin, Harel, Manolescu and Tassion
@@ -136,19 +152,45 @@ decay theorem of Duminil-Copin, Gagnebin, Harel, Manolescu and Tassion
 Taking even indices there gives \(\xi(1,1)/2>0\) in the notation of
 Section~\ref{sec:connections}. The triangle inequality gives
 \(\xi(1,1)\le 2m\), so \(m>0\). Section~\ref{sec:positive} gives a
-separate elementary proof for real \(q\ge 2^{192}\). The transfer
-argument for positive mass in Section~\ref{sec:strip} uses \(q\ge4\).
+separate elementary estimate for large real \(q\).
+
+\step{Interfaces}
+The relation between tunnelling times and twice the order--disorder
+tension has a long history in the physics literature, including the
+numerical study \cite{gupta}. For large \(q\) see \cite{antonov} on
+Antonov's rule. Dober, Glazman and Ott \cite{dgo1,dgo2} obtain diffusive
+limits for a single order--disorder interface and a pair of interfaces
+under order--order boundary conditions. We use neither interface limit.
+Our normalization of \(\sigma_{\mathrm{od}}\) uses mixed and like ends
+of a cylinder in~\eqref{eq:tension}. The proof identifies this ratio
+with a physical disconnection probability on the exponential scale.
 
 \step{A prescribed droplet}
 In a free square, the cost of an ordered droplet of fixed convex shape is
 half its perimeter in the free connection norm. This is also the rate of
 its mean first-visit time. A scaled Wulff body minimizes the rate at a
 given area whenever it fits strictly inside the square. Theorem~\ref{thm:drop}
-specifies the circuit tests, the order of limits and the exponential
-waiting-time law. Section~\ref{sec:time} gives the observation rule for
-spin dynamics. These results concern prescribed shapes. We make no claim
-about a relaxation prefactor, the motion of interfaces or an exit law
-for the torus phases.
+specifies the circuit tests, admissible widths and the exponential
+waiting-time law. Corollary~\ref{cor:family} allows the shape to vary in
+a compact family. For the shape of the connection norm as \(q\downarrow4\)
+see Manolescu and Mohanarangan \cite[Theorem~1.1]{mm}.
+Section~\ref{sec:time} gives the observation rule for
+spin dynamics.
+
+\step{Exit on the torus}
+Once a barrier is present, two copies can be brought together without
+paying the creation cost. Proposition~\ref{prop:exit} uses this observation
+to prove an exponential exit law for two sets defined by many transverse
+barriers, including from the two extremal starts for FK heat bath.
+The sets have mass ratio \(1:q\). We do not assume that their union
+exhausts the stationary mass. Exit from one set may precede entrance into
+the other. For fast mixing from a particular random initialization at
+large \(q\), see Gheissari and Sinclair
+\cite[Theorem~1.4, Lemma~4.1 and Theorem~7.1]{gs}, who use a
+largest-cluster volume threshold. Corollary~\ref{cor:colors} gives
+the common exponential rate of the first \(q\) nonconstant modes
+of single-spin heat bath. Corollary~\ref{cor:next} relates the next
+rate to entrance into the union of the barrier sets.
 
 \step{Outline of the proof of Theorem~\ref{thm:main}}
 Section~\ref{sec:gate} estimates the probability of losing transverse
@@ -156,19 +198,24 @@ barriers relative to the mass of the starting event. An exploration from
 two intersecting lines leaves a free planar domain. A cluster serving
 several failed barriers must span all the corresponding bands.
 
-For the reverse bound we create one barrier in a narrow strip and then
-move it. Sections~\mbox{\ref{sec:bulk}--\ref{sec:tension}} control the ratio of
-partition functions obtained by freeing one side. To use this estimate
-repeatedly we need to show that closing the strip changes the relevant
-logarithm by \(o(L)\).
+For the upper bound we create one dual winding and move it across the
+torus. Freeing one end of a cylinder changes its partition sum by a
+factor \(R(d,L)\). Advancing the winding replaces this factor by
+\(R(d',L)\) for a shorter strip. Both logarithms have the same leading
+term. The key to this cancellation is to cut the mixed cylinder along
+two separated bands, each shared by the two pieces. A long concatenation loses only the information
+shared by the bands and a rank bounded by the number of clusters crossing
+them. Sections~\ref{sec:bulk} and~\ref{sec:strip} show that both losses
+are sublinear. A doubling inequality gives the other side of the
+comparison.
 
-Sections~\ref{sec:local} and~\ref{sec:paths} construct two paths by
-conditional resampling. Controlling the two marginals separately lets
-us pay for the first barrier only once in the Dirichlet form comparison.
-Section~\ref{sec:mixing} completes the proof. Throughout, the estimates
-with \(o(L)\) hold along every sequence of integral roundings of fixed
-strip fractions. We first send \(L\) to infinity with a fixed number of
-strips and only then increase that number.
+Sections~\ref{sec:tension}--\ref{sec:paths} turn this estimate into paths
+of conditional resamplings. Bounding the two path marginals separately
+charges for the initial barrier only once. In Section~\ref{sec:mixing}
+we transfer the same bottleneck test to the other chains. We always take
+the volume limit before increasing the number of strips. Constants may
+depend on \(q\), a fixed upper bound on the aspect ratio, and the fixed
+strip fractions unless indicated otherwise.
 
 \section{Planar geometry and connection probabilities}\label{sec:basics}
 
@@ -211,11 +258,11 @@ where \(r\in\{0,1,2\}\) is the rank of the winding vectors of cycles. Indeed the
 space has dimension \(|A|-|V|+k(A)\). Its zero-winding subspace consists of boundaries
 of face functions constant on each dual component, modulo the constant function. To see
 the latter assertion, integrate the signed cycle flow across dual edges, whose periods
-vanish by zero winding and whose local curls vanish by conservation. For the square
+vanish by zero winding and whose local curls vanish by conservation. For a rectangular
 torus \(|E|=2|V|\), so the complementary weight divided by the primal one is
-\(q^{1-r(A)}\). Thus the complementary dual law on the square torus differs from the
-original translated law by factors bounded above and below by \(q^{\pm2}\) after
-normalization.
+\(q^{1-r(A)}\). The translated dual graph has exactly the same partition
+sum. In particular the dual image of any event on which \(r=0\) has
+mass exactly \(q\) times its original mass under the respective FK laws.
 
 A band on a cylinder consists of consecutive columns, with the vertical direction
 periodic. A \emph{barrier} in it means that no open path inside it joins its two
@@ -301,13 +348,23 @@ free boundary on its other side even if the spins behind it are known.
 
 \section{The torus bottleneck and its axial cost}\label{sec:gate}
 
-Assume \(m>0\). Fix large integers \(k\) and \(K\), with \(K\) much larger than \(k^2\).
+\begin{proposition}[A small set with a relative boundary bound]\label{prop:gate}
+Let \(m>0\) and write \(\pi\) for the torus law. For every \(\eta>0\)
+and all sufficiently large \(L\) there is an event \(D\) with
+\[
+  0<\pi(D)\le (q+1)^{-1},\qquad
+  \pi(\partial D)\le e^{-(m-\eta)L}\pi(D),
+\]
+where \(\partial D\) consists of states in \(D\) one flip from its complement.
+\end{proposition}
+
+We describe the construction for a square. Fix large integers \(k\) and \(K\), with \(K\) much larger than \(k^2\).
 Partition the columns into \(K\) consecutive bands of widths differing by at most one,
 using just their induced edges, and do the same with the rows. Call a band good if it
 contains a dual barrier. Write \(D\) for the event of at least \(k\) good bands of
 \emph{each} orientation. Changing one edge can change at most one count per orientation
-by one. The inner edge boundary \(\partial D\) therefore has an orientation with exactly
-\(k\) good bands. Write \(\pi\) for the torus law.
+by one. The empty bond set belongs to \(D\). The inner edge boundary \(\partial D\) therefore has an orientation with exactly
+\(k\) good bands.
 
 \step{Selecting the two strips}
 We give details of a relative estimate, so that no prior coexistence estimate for
@@ -387,10 +444,19 @@ the log. Hence
   \pi(F)\le e^{O_q(L/k+kL/K)+o(L)}\pi(D).
 \]
 Here and in~\eqref{eq:boundary} all choices of band indices and deterministic cut
-positions can be summed at subexponential cost. The rotated case is identical. Also
-\(\pi(D^c)\) is bounded below by a positive constant depending only on \(q\). Indeed the
-translated dual event has probability at least \(q^{-2}\pi(D)\) and requires primal
-windings incompatible with \(D\). Hence \(\pi(D^c)\ge 1/(1+q^2)\).
+positions can be summed at subexponential cost. For the opposite orientation interchange
+rows and columns. On a rectangle of periods \(L\le N\le A L\), use \(K\)
+bands on each axis. The displacements sum to at least
+\(L[1-O(1/k+k/K)]-O_K(1)\) in either case, and the repairs cost
+\(O_{q,A}(L/k+kL/K)+O_K(1)\) in the logarithm. Choosing \(K=k^3\),
+then \(k\) large in terms of \(\eta,q,A\), gives the boundary bound.
+
+On \(D\) the two transverse dual windings force every primal cycle to
+have zero winding by intersection number. The complementary dual image
+contains primal windings in both directions when viewed on the translated
+lattice, and so is disjoint from the corresponding barrier event there.
+By Section~\ref{sec:exploration} its mass is \(q\pi(D)\). This proves
+the mass bound in Proposition~\ref{prop:gate}.
 
 The indicator \(1_D\) has Dirichlet energy at most \(\pi(\partial D)\) and variance
 \(\pi(D)\pi(D^c)\). Applying the Rayleigh quotient directly gives
@@ -405,7 +471,10 @@ the iterated limits. The direct variational estimate retains the coefficient \(m
 
 When \(m>0\), moving a free boundary requires control of the information shared by two
 distant bands. We work with real \(q\) throughout this section and
-Section~\ref{sec:strip}.
+Section~\ref{sec:strip}. The phase classification needed here is a
+translation-invariant case of the general theorem of Glazman and Manolescu
+\cite[arXiv version, Theorem~1.6]{gm}. We give a direct argument to specify exactly
+what passes to the limit before using it for an entropy estimate.
 
 \subsection{Limits about a uniformly chosen vertex}\label{sec:limits}
 
@@ -527,12 +596,17 @@ the free and wired limits.
 
 Write \(d\) for the width in edges, \(H\) for the vertical period. In the one-wired,
 one-free cylinder take two horizontal observation bands \(U,V\) of \(t\) rows each,
-centered half a period apart. Include all internal edges of the bands. Let the same
-symbols denote the configurations there. For each \emph{fixed} \(t\),
+with starting rows separated by \(\lfloor H/2\rfloor\). Include all internal edges of the bands. Let the same
+symbols denote the configurations there.
+
+\begin{lemma}[Information across a cylinder]\label{lem:info}
+For \(m>0\) and each \emph{fixed} \(t\),
 \begin{equation}\label{eq:info}
   I(U;V)=o(d)
 \end{equation}
-as \(d,H\to\infty\). Entropies here are finite Shannon entropies in nats. We give the
+as \(d,H\to\infty\).
+\end{lemma}
+Entropies here are finite Shannon entropies in nats. We give the
 coupling proof since local convergence alone would not justify \eqref{eq:info}.
 
 Pass to a subsequence with a bulk limit as above. The law is invariant in the periodic
@@ -555,7 +629,11 @@ finite free or wired law, according to the label. For a free label the actual ed
 dominate the comparison edges, and for a wired label the order reverses. To see this
 with other interiors still unread, condition further on those interiors and then
 average. The reference marginal given the entire past depends only on the current label.
-Hence the reference samples are independent conditional on the exterior.
+Generate the pair in each box using fresh randomness conditional on the
+exterior and the previous actual interiors. Thus earlier reference samples
+give no additional information on later actual interiors once these data
+are fixed. Conditional on the exterior the reference samples are independent
+and their joint law depends only on the labels.
 
 For a predicted bit write \(X_i\) for the real value, \(Y_i\) for the reference value,
 \(D_i\in\{0,1\}\) for the free or wired label, and \(p_i^0,p_i^1\) for the two reference
@@ -623,11 +701,13 @@ horizontal edges in both cap rows. This convention cancels in the ratio. In the
 cylinder, identifying an entire row with the left side produces exactly the capped
 ratio.
 
-\begin{striplemma} If \(m>0,\ q\ge4\), there is \(\rho\) such that for every \(d,H\to\infty\) with \(d/H\) bounded,
+\begin{lemma}[Strip pressure]\label{lem:pressure}
+If \(m>0\), there is a number \(\rho=\rho(q)\) such that whenever
+\(d,H\to\infty\) with \(d/H\) bounded,
 \begin{equation}\label{eq:pressure}
   H^{-1}\log R(d,H)\to\rho .
 \end{equation}
-\end{striplemma}
+\end{lemma}
 
 \subsection{Capped pressure and a lower bound}\label{sec:capped}
 
@@ -681,11 +761,11 @@ follow from \(\sum p\log(p/r)\ge0\), itself from \(\log u\le u-1\).
 The component counts satisfy
 \begin{equation}\label{eq:glue}
   k(A)+k(B)-k(U)-k(V)
-  \ \ge\ k(A\cup B)-N(U)-N(V)-2
+  \ \ge\ k(A\cup B)-N(U)-N(V)
 \end{equation}
 with base excluded. To verify this, start with components of \(U,V\), counting the base
 only once before excluding it. Each exclusive piece joins some of these and may add
-isolated new components. The latter add exactly. The loss in~\eqref{eq:glue} is
+new components disjoint from the bands. The latter add exactly. The loss in~\eqref{eq:glue} is
 redundancy between the two sets of joins. Represent a join of two components by the
 difference of their basis vectors. The rank of any set of joins is precisely the drop in
 count, by a spanning forest. Writing \(S_A,S_B\) for these spans, the loss is exactly
@@ -693,7 +773,9 @@ count, by a spanning forest. Writing \(S_A,S_B\) for these spans, the loss is ex
   \dim S_A+\dim S_B-\dim(S_A+S_B)=\dim(S_A\cap S_B).
 \]
 Every vector in this intersection is supported on coordinates accessible to both pieces.
-Except for the base these must traverse one of the two bands, proving \eqref{eq:glue}.
+Except for the base these must traverse one of the two bands. In fact a vector of differences has coordinate sum
+zero, so even the base costs no extra dimension. The bound holds with
+just the nonbase traversing components and no additive constant.
 
 Concatenate \(A,B,A,B,\ldots\) on a long open strip. Sample the first piece with its
 marginal and each subsequent piece from its marginal conditional only on the preceding
@@ -712,7 +794,7 @@ and send this number to infinity. The extra band at the end has bounded length. 
 obtain
 \[
   H p_{10}(d)\ge\log Z_{10}(d,H)-I(U;V)
-  -(\log q)\E[N(U)+N(V)+2].
+  -(\log q)\E[N(U)+N(V)].
 \]
 Divide by \(H\). Since \(d/H\) is bounded, \eqref{eq:info} for fixed \(t\) and then
 \eqref{eq:crosscount} give \eqref{eq:mixed}.
@@ -723,109 +805,52 @@ We prove
 \begin{equation}\label{eq:wired}
   Z_{11}(d,H)\ge e^{H p_{11}(d)}.
 \end{equation}
-\step{Positivity of the Gram matrix}
-All strip arguments may take \(d\ge2\) and all periodic lengths at least three. A slice
-has \(n=d\) positions, the common base and \(d-1\) interior sites in cyclic order. Use
-the basis of noncrossing partitions \(\alpha\) of these positions. Write \(|\alpha|\)
-for the number of parts, and \(\vee\) for equivalence closure, without a noncrossing
-constraint on the result. Give this basis Gram matrix
+A double cover suffices. We give the two-copy argument behind
+Ruozzi's graph-cover inequality \cite[Theorem~3.4 and Lemma~5.1]{ruozzi},
+keeping a single shared base point throughout. It works for any real
+\(q\ge1\). Appendix~\ref{sec:transfer} gives a second proof for \(q\ge4\)
+and a finer trace inequality.
+
+\step{Doubling the period}
+Label the two lifts of each edge by 1 and 2. Write \(F(X,Y)\) for the
+weight of the resulting configuration of period \(2H\), and \(w\) for
+the weight at period \(H\), excluding the base in both counts. Then
 \[
-  G_{\alpha\gamma}=q^{|\alpha\vee\gamma|-1}.
+ F(X,Y)\le w(X\cup Y)w(X\cap Y).
 \]
-This is positive definite for \(q\ge4\), as follows. Thicken each planar partition
-inside a disk by joining each part with a tree. Tracing the boundaries on the doubled
-endpoints gives a noncrossing matching. This is injective since following each matched
-arc and the tiny connections across the original sites recovers the parts. Gluing two
-matchings gives
+Indeed, take a spanning forest of \(X\cap Y\) and extend it to one of
+\(X\cup Y\). Both lifts of each edge of the smaller forest are available,
+and at least one lift of each added edge. They form a forest, since even
+the full lift of the larger forest consists of two copies of each tree,
+joined only at the base for the tree containing it. This gives the
+required lower bound on rank. The number of nonbase vertices doubles,
+and the edge factors agree exactly.
+
+\step{Summing paired bits}
+The function \(F\) is log-supermodular, meaning that
+\(F(u)F(v)\le F(u\wedge v)F(u\vee v)\). This follows because the rank
+gain from adding an edge can only decrease as more edges are present.
+We explain why summation preserves the displayed comparison.
+Hold all but one pair of bits fixed. On the right write \(a_i,b_i\)
+for the weights of the remaining union and intersection with bit \(i\).
+Then \(F_{00}\le a_0b_0,\ F_{11}\le a_1b_1\), and each mixed entry is
+at most \(a_1b_0\). Since
+\(F_{01}F_{10}\le F_{00}F_{11}\le a_0b_0a_1b_1\), expanding
+\((a_1b_0-F_{01})(a_1b_0-F_{10})\ge0\) gives
 \[
-  \ell=n+2|\alpha\vee\gamma|-|\alpha|-|\gamma|
+ F_{01}+F_{10}\le a_1 b_0+a_0 b_1.
 \]
-loops. Indeed the two forests on the sphere have \(n\) vertices,
-\(2n-|\alpha|-|\gamma|\) edges and \(|\alpha\vee\gamma|\) components. The boundary count
-follows by taking a planar regular neighborhood of each component.
+Thus the comparison holds for the marginals. Log-supermodularity
+itself survives summing out a single bit of any such function \(G\).
+For two arguments \(u,v\) of the marginal, apply the same calculation
+to \(F_{ij}=G(u,i)G(v,j)\), with \(a_i=G(u\vee v,i)\) and
+\(b_i=G(u\wedge v,i)\). The mixed product now equals the diagonal
+product. This justifies iteration.
 
-Choose \(u>0\) with \(u^2+u^{-2}=\sqrt q\). In the Euclidean tensor space on \(2n\)
-binary indices use, for each matched pair in increasing linear order, the factor
-\(u\,|01\rangle+u^{-1}|10\rangle\), taking the product on disjoint pairs. Two matching
-tensors have inner product \((\sqrt q)^\ell\). Remove a consecutive pair in the first
-matching. If common it gives \(u^2+u^{-2}\). Otherwise contraction splices its two
-partners in the second matching with precisely the same ordered factor. For partners
-both to the left or both to the right their nesting reverses their order, and for
-partners on opposite sides they pair outward. Substituting 01 and 10 in each of these
-three arrangements gives respectively coefficients \(u,u^{-1}\) on the ordered remaining
-pair. This proves the formula by induction.
-
-The lexicographically first supported word records left and right endpoints and
-determines a noncrossing matching by the stack rule. Distinct first words give linear
-independence by triangularity. Rescaling the tensor of \(\alpha\) by
-\(q^{|\alpha|/2-n/4-1/2}\) therefore gives the positive definite Gram matrix \(G\).
-
-\step{The two transfer layers}
-Joining adjacent positions is a projection \(J\), self-adjoint because in the Gram
-formula the extra join can be put on either side. The operation \(D_i\) separating an
-interior position into a singleton with factor \(q\) if it was already singleton
-satisfies \(D_i^2=qD_i\) and is self-adjoint. In the glued count, remove the
-identification at \(i\) between the two slices, keeping the two copies as separate
-points. This gives exactly the same count whether the singleton split is done on the
-first slice or the second, with the extra isolated component accounted for by the factor
-\(q\). These operations preserve noncrossing for the indicated positions. The joins
-commute with one another and the detachments commute with one another.
-
-One transfer adds vertical edges by \(\prod_i(vI+D_i)\), with factor \((1+v)^2\) for the
-two vertical base loops, then the horizontal edges by \(\prod_e(I+vJ_e)\). A closed
-vertical edge forgets the old site and counts its cluster if finished, whereas an open
-one passes its identification on. This explains all factors.
-
-The product \(T\) of the two positive definite self-adjoint layers is similar to a
-positive definite self-adjoint matrix by taking the square root of one layer. Let its
-largest eigenvalue be \(\lambda\). Capping the initial and final rows is implemented by
-a fixed starting vector and a fixed final linear functional. Omitting the final
-horizontal layer just changes the latter. Hence \(p_{11}(d)\le\log\lambda\) by the
-operator norm bound in fixed dimension.
-
-\step{Fixed partitions of a periodic pattern}
-We check \(\Tr(T^H)\le Z_{11}(d,H)\) in the partition basis. Fix the periodic pattern of
-edge choices for these \(H\) steps. A contributing initial partition must be returned to
-itself. Ignore the base components and count \(h_0\) components winding around the
-cylinder among the others. Each such component has one connected lift in the infinite
-repetition. In fact a simple essential cycle in an annulus winds once up to sign, and
-all other vertices in the component can be joined to that cycle. A nonwinding component
-lifts to disjoint finite copies. Components attached to the base have the common base in
-the repetition.
-
-Here are details on the fixed partitions. Iterate the chosen pattern \(N\) times
-starting with a fixed partition. In the final slice, connections made without using the
-initial slice stabilize as the available past increases, since there are finitely many
-pairs and the past is nested. A final position which can reach arbitrarily far into the
-past without using the base belongs to a winding lift or to a component meeting the base
-in the full periodic extension. Within a single winding lift, all its parts reaching
-arbitrarily far into the past are joined in the half-infinite past. To see this, fix a
-lifted essential cycle repeated indefinitely and fixed finite routes to it from one
-representative of every vertex type of the component. Their translates connect every
-sufficiently far past vertex to the common past tail without leaving the half-strip. The
-same argument with routes to the base applies to a base component.
-
-Thus only the grouping of at most \(h_0\) persistent classes and the base can depend on
-the starting partition. All other final classes stabilize independently of it. Choosing
-one representative per persistent class shows that the grouping is noncrossing. The
-number of possibilities is at most the Catalan number \(C_{h_0+1}\le4^{h_0}\). For
-completeness, noncrossing matchings give balanced parenthesis words, counted by
-\(\binom{2j}j-\binom{2j}{j+1}\) by reflecting up to the first violation. The ratio of
-consecutive counts is less than four and \(C_1=1\).
-
-For any fixed partition returned to itself, the number of completed nonbase clusters per
-period is exactly the number of nonwinding nonbase components in the cylinder. Indeed
-over \(N\) periods the finite copies give \(N\) per such component up to bounded end
-errors. The winding lifts and base lifts give only bounded end errors, by the same
-finite routes to their common tails. Identifications at the initial slice change the
-count by at most \(n\). Divide by \(N\) and use the identical return each period. Thus
-the trace contribution per fixed partition is the cylinder weight divided by \(q^{h_0}\).
-Since \(4^{h_0}\le q^{h_0}\), summing proves the trace bound. Positivity of the
-eigenvalues gives the full comparison
-\[
-  e^{Hp_{11}(d)}\le\lambda^H\le\Tr(T^H)\le Z_{11}(d,H),
-\]
-as required in~\eqref{eq:wired}.
+Consequently \(Z_{11}(d,2H)\le Z_{11}(d,H)^2\). At fixed \(d\)
+wiring a row and omitting its horizontal loops changes the log sum by
+\(O_q(d+1)\). Iterate the inequality and take the pressure limit along
+\(2^j H\) to obtain~\eqref{eq:wired}.
 
 Subtracting the logarithm of~\eqref{eq:wired} from~\eqref{eq:mixed} gives
 \(H^{-1}\log R(d,H)\le p_{10}(d)-p_{11}(d)+o(1)\le\rho+o(1)\). Together with the capped
@@ -846,7 +871,7 @@ times its free probability after the cut. This follows by summing over added bon
 which can only decrease the component count. If a flood from the seam row reaches
 vertical cyclic distance \(L/5\), the cut graph already contains a path of vertical span
 \(L/5-O(1)\), by taking the part after the last use of a seam bond. Its probability
-tends to zero by~\eqref{eq:norm} if \(b_0\log(1+v)<m/10\). Repeat for the opposite row.
+tends to zero by~\eqref{eq:norm} if \(b_0\log(1+v)<m/10\). Repeat for the row \(\lfloor L/2\rfloor\) steps away.
 Any transverse crossing either avoids at least one of these two floods or connects the
 two rows, an event already excluded. After either flood the remaining law is free planar
 and~\eqref{eq:norm} excludes a transverse crossing there with probability \(1-o(1)\).
@@ -860,9 +885,12 @@ dual.
 
 \subsection{A strip with one favorable side}\label{sec:frontier}
 
+\begin{lemma}[Moving a winding]\label{lem:wind}
 In a cylinder of width \(d\le b_0L\) with left wired and right free, a primal vertical
 winding in any specified interior band with both its width and its remaining distance to
-the right at least \(aL\) has probability at least \(e^{-o(L)}\). Under 11 expose the
+the right at least \(aL\) has probability at least \(e^{-o(L)}\), for \(m>0\) and fixed \(a>0\).
+\end{lemma}
+Under 11 expose the
 entire portion to the left of a straight column just beyond the band, leaving all edges
 of a final strip of width \(d'\ge aL-O(1)\) unread. The winding event is decided. For
 every such exterior the conditional expectation of \(q^{\Delta k}\) is at least
@@ -880,9 +908,13 @@ probability under 10 is at least
 \end{equation}
 Both widths diverge with bounded ratios to \(L\), so \eqref{eq:pressure} gives the same
 limiting log ratio per unit height for the shorter strip in the numerator and the full
-strip in the denominator. By reflecting and dualizing, a cylinder free at the left and
-wired at the right has a dual barrier in an interior test band at the same cost. For
-this statement the right end can have arbitrary weaker identifications. A subgraph
+strip in the denominator. Dualizing gives a cylinder free at the
+left and wired at the right, with a dual barrier in the band at the
+same cost and with the same right margin up to lattice rounding.
+The loops and pendant edges at the ends do not affect the test
+(Section~\ref{sec:tensions}). Reflection then gives the version with
+a wired left end and a left margin. In the free-left version the
+right end can have arbitrary weaker identifications. A subgraph
 obtained by deleting an irregular part at the free left end also works, provided the
 test band remains. Free top and bottom in a nonperiodic rectangle work by deleting wrap
 bonds. These comparisons use decreasing events in primal bonds.
@@ -909,11 +941,11 @@ factor for that common base. Define
 \end{equation}
 By reflection \(Z_{01}=Z_{10}\), so \(\sqrt B\) compares the mixed cylinder with the
 geometric mean of the two like-end cylinders. We prove existence and identify the limit,
-including the inner limit for every sufficiently small fixed \(b>0\).
+in fact for all diverging widths with \(d/L\) bounded.
 
 \step{The width shift under duality}
-First, for \(m>0\), \(L^{-1}\log(Z_{10}/Z_{00})\) has a limit independent of the
-positive fixed aspect ratio. This follows from~\eqref{eq:pressure} by planar duality.
+First, for \(m>0\), \(L^{-1}\log(Z_{10}/Z_{00})\) has a limit along every
+sequence \(d,L\to\infty\) with \(d/L\) bounded. This follows from~\eqref{eq:pressure} by planar duality.
 Here are the normalization details. Keep all vertical side edges, so that after
 contraction they are loops. For types with separate wired ends and \(w\) such ends the
 graph has \((d+1)L-w(L-1)\) vertices. The multiplier of the unsuppressed dual sum in the
@@ -946,7 +978,7 @@ The suppressed base factors and the change from separate to joint wiring affect 
 sums by bounded factors.
 
 \step{Adding a column}
-We show that \(f_{d+1}-f_d\) has a common limit at \(d\sim bL\) for fixed \(b>0\). We
+We show that \(f_{d+1}-f_d\) has a common limit as \(d,L\to\infty\). We
 first work with the unsuppressed separate-end sums. Sample the old wired strip, undo the
 right identification in the count, and install a new right hub one column farther out.
 Let \(C\) run over the classes meeting the freed right column with the left wiring
@@ -986,7 +1018,7 @@ both tending to \(P\). Returning to joint wiring changes each normalized increme
   \qquad
   \frac1L\log B\longrightarrow 2\rho-P-c_*.
 \]
-Both limits are independent of the positive fixed aspect ratio.
+Both limits hold whenever \(d,L\to\infty\) with \(d/L\) bounded.
 
 \step{Physical avoidance and wiring}
 Let \(S\) be the absence of a physical left-to-right connection, ignoring any artificial
@@ -1043,9 +1075,18 @@ between \(-m\) and \(-m+O_q(b)\). Let \(b\downarrow0\) after the volume limit to
 \begin{equation}\label{eq:value}
   2\beta_c\sigma_{\mathrm{od}}=m.
 \end{equation}
-If \(m=0\), \eqref{eq:tube} and~\eqref{eq:avoidance} alone prove the same formula for
-any fixed positive aspect. Thus the geometric two-interface cost in~\eqref{eq:rate} is
-fixed independently of the gap calculation.
+In particular for \(m>0\) the limit of \(L^{-1}\log B\) is \(-m\)
+throughout the range of widths just proved. In the tube construction
+a fixed block fits as soon as \(d\to\infty\), even if \(d/L\to0\).
+Thus \(x\ge q^{-1}e^{-mL-o(L)}\) for those widths. With
+\eqref{eq:avoidance} this also handles \(m=0\) and proves
+\[
+ \lim_{d,L\to\infty,\ d=O(L)}L^{-1}\log x
+ =\lim_{d,L\to\infty,\ d=O(L)} L^{-1}\log B(d,L)=-m.
+\]
+The same exponent governs a physical vertical winding in a free
+cylinder by separate-end duality. This identifies the two-interface
+cost independently of the dynamics.
 
 \step{Fixed colors and the order--order tension}
 For integer \(q\), the ratio of partition sums with two distinct fixed colors on
@@ -1072,8 +1113,8 @@ convention with terminal avoidance as its FK interpretation.
 
 \subsection{Thin blocks}\label{sec:blocks}
 
-Let \(\mathcal E\) denote the single-edge or single-spin heat-bath form. For random scan
-it is the average of the conditional variances over the movable coordinates. For a
+Let \(\mathcal E\) denote the single-edge or single-spin heat-bath form. Write \(L\) for the height and allow a horizontal length comparable to
+\(L\). For random scan it is the average of the conditional variances over the movable coordinates. For a
 deterministic strip of \(s\) consecutive columns, the form for resampling all its bonds,
 or its spins with incident bonds in the joint representation on functions of spins, is
 bounded by
@@ -1126,7 +1167,7 @@ dual tree at the centroid, consider all primal edges between its faces and the o
 faces. They form an even subgraph. Its edges outside the primal tree are among the
 unused edges and the edge dual to the branch attachment. Subtract the fundamental cycles
 of these nontree edges modulo two. The even remainder on the primal tree must be empty.
-Thus the tree part lies on the chosen root paths. Thus every surviving vertex has all
+Thus the tree part lies on the chosen root paths. Every surviving vertex has all
 its incident faces in the same branch and this choice agrees along surviving edges.
 Deleting just the original removed vertices suffices for the original graph.
 
@@ -1170,25 +1211,30 @@ with \(f\) a function of spins. All variable bonds then fit inside the enlarged
 incident-edge set of~\eqref{eq:blocks}. On transcripts for which the prescribed move is
 unnecessary, use the identity. This amounts to refining those cells to singletons.
 
-More generally, let two states start independently from the invariant law \(\mu\).
+\begin{lemma}[Two resampling paths]\label{lem:paths}
+Let two states start independently from the invariant law \(\mu\).
 Construct a path in each leading to identical final states, using \(M\) steps. Each
 individual transition marginal, conditional on the current pair and history, is bounded
 as a measure by \(p_j^{-1}K_j(x,\cdot)\), for the indicated copy, where \(K_j\) is a
-fixed stationarity-preserving resampling as above. Factors may differ between copies.
+fixed stationarity-preserving resampling as above. The numbers
+\(0<p_j\le1\) are deterministic and may differ between copies.
 This includes conditioning an individual move on success of conditional probability at
 least \(p_j\), or conditioning a coupling on a joint success of that probability.
+
+Then
+\begin{equation}\label{eq:coupled}
+  \Var_\mu f
+  \le 4M^2 \left(\max_{\mathrm{copies}}\prod_{j=1}^M p_j^{-1}\right)
+  \max_{j,\mathrm{copies}}\E_\mu\Var(f\mid\text{fixed data at }j).
+\end{equation}
+\end{lemma}
 
 If the current marginal is bounded by \(C\mu\), the next one is bounded by
 \(Cp_j^{-1}\mu K_j=Cp_j^{-1}\mu\). Before step \(j\) the corresponding marginal is
 therefore bounded by \(\prod_{i<j}p_i^{-1}\) times \(\mu\). Hence the mean squared
 increment is at most \(\prod_{i\le j}p_i^{-1}\) times the stationary mean squared
 increment. Cauchy--Schwarz on the \(2M\) increments and
-\(\Var_\mu f=\tfrac12\E(f(X)-f(Y))^2\) give the bound
-\begin{equation}\label{eq:coupled}
-  \Var_\mu f
-  \le 4M^2 \left(\max_{\mathrm{copies}}\prod_{j=1}^M p_j^{-1}\right)
-  \max_{j,\mathrm{copies}}\E_\mu\Var(f\mid\text{fixed data at }j).
-\end{equation}
+\(\Var_\mu f=\tfrac12\E(f(X)-f(Y))^2\) give~\eqref{eq:coupled}.
 In particular one can condition each copy \emph{separately} on its first rare event. The
 two inverse probabilities are never multiplied together in this estimate. When both
 copies must pass a common test we use a lower bound on their joint success probability.
@@ -1197,7 +1243,10 @@ copies must pass a common test we use a lower bound on their joint success proba
 
 \subsection{Bond dynamics and free frontiers in spins}\label{sec:bondpaths}
 
-Work first on the torus or free square, in bonds or in the joint representation. Use
+Work first on the torus or free rectangle, in bonds or in the joint
+representation. Orient the shorter side \(L\) vertically and write \(N\)
+for the horizontal length. The constants below are uniform for \(1\le N/L\le A\)
+with \(A\) fixed. Use
 \(2J\) disjoint vertical bands, numbered from the left, at regular spacing, and of width
 one fifth of that spacing. For example put their centers at the midpoints of \(2J\)
 equal intervals of columns and round endpoints to integers. Take fixed \(J\ge3\) large
@@ -1266,8 +1315,8 @@ copy equals its current one.
 With probability \(1-o(1)\) for \(m>0\) the master has barriers in the two guards and in
 the middle band by Section~\ref{sec:thin} or \eqref{eq:norm}. For \(m=0\) the
 probability is at least \(e^{-o(L)}\) by~\eqref{eq:tube} and association. On this event
-the two guards keep the flood away from the middle band and has an identical barrier in
-both copies. In the joint law assign common colors to clusters in the untouched graph.
+the two guards keep the flood away from the middle band. The two copies
+agree there and share its barrier. In the joint law assign common colors to clusters in the untouched graph.
 They have no connections to the rest, so this also gives agreement of the spins.
 Condition the coupling on this success. Only its marginal domination in~\eqref{eq:coupled}
 is required. The paired strips are disjoint. Subsequent pairs do not alter the middle
@@ -1293,10 +1342,10 @@ of the unread region. We have \(M=O(J)\). Combining \eqref{eq:blocks} and~\eqref
 and letting \(L\to\infty\) first gives
 \[
   \limsup_{L\to\infty} L^{-1}\log\gap^{-1}
-  \le m\,1_{\{\text{torus}\}}+C_q/\sqrt J .
+  \le m\,1_{\{\text{torus}\}}+C_{q,A}/\sqrt J .
 \]
 Send \(J\to\infty\). This proves the required upper bound for the bond and single-spin
-chains in these geometries. A wired bond square dualizes to a free square on the faces,
+chains in these geometries. A wired bond rectangle dualizes to a free rectangle on the faces,
 with any independent perimeter coordinates costing at most a polynomial in the
 comparison of random scans. This follows directly by variance decomposition on
 independent factors.
@@ -1433,10 +1482,50 @@ After the flood, the shared tested 1 boundary separates the untouched central do
 all three systems. Its full spin law is identical. Sample it once and finish all other
 data by their respective conditional laws. This gives identical middle bands. The last
 resampling is the ordinary fixed-spin spatial Markov property. Equation~\eqref{eq:coupled}
-with~\eqref{eq:blocks} now gives rate zero for the fixed-color spin square.
+with~\eqref{eq:blocks} now gives rate zero for the fixed-color spin
+rectangle. Indeed all band widths, distances to the next right boundary
+and the height are comparable to \(L\) for fixed \(J,A\).
 
 \section{Cluster dynamics and total variation mixing}\label{sec:mixing}
 
+\subsection{Conditional variance comparisons}
+
+\step{Active components}
+The comparison with single-edge heat bath is especially simple at
+self-duality. For context see Blanca and Sinclair \cite[Section~5]{bs}
+and Ullrich \cite{ullrich}. Allow \(r\) active labels, \(1\le r\le q\)
+integral, each assigned to a cluster with probability \(1/q\). The
+remaining probability gives an inactive label. Clusters choose independently.
+Refresh the edges internal to each active label class with independent
+Bernoulli \(p\) variables, leaving all other edges unchanged.
+Write \(\mathcal E_r\) for this form, with \(r=1\) the chain of
+Theorem~\ref{thm:main}. For every bond function \(f\),
+\[
+  \frac{r}{q^{3/2}}\mathcal E_{\mathrm{FK}}(f)\ \le\ \mathcal E_r(f)
+  \ \le\ \frac{r}{q}|E|\mathcal E_{\mathrm{FK}}(f).
+\]
+Indeed, condition on the vertex labels and all unrefreshed bonds.
+The cluster weights of active components have cancelled, so the
+remaining law is the stated product, also on a graph with identified
+vertices. This conditional resampling gives a positive semidefinite
+reversible kernel on bonds by lifting bond functions to the joint law.
+Its form is the averaged conditional variance. The product variance
+lies between each averaged one-coordinate variance and their sum.
+Given the other bonds, if the endpoints are already connected the
+probability of a common active label is \(r/q\). Otherwise the
+opening probability is \(1-p\), so the common-label probability is
+\[
+ (1-p)r/q+pr/q^2=r/q^{3/2}.
+\]
+When active together the conditional variance is
+\(p(1-p)(f_1-f_0)^2\), where \(f_i\) sets this bond to \(i\).
+This equals the single-edge heat-bath variance since the two possible
+opening probabilities are \(p\) and \(1-p\). Average the lower
+comparison over the chosen edge and sum the upper comparison.
+A single bridge and a single loop attain the respective factors.
+The rate result therefore covers all these active-label chains.
+
+\step{Swendsen--Wang and single spins}
 For integer \(q\), let \(P_{\mathrm{SW}}\) sample the bonds given spins and then spins
 given bonds. In the joint law its form on spin functions is
 \[
@@ -1448,21 +1537,27 @@ same positive eigenvalues. Both are positive semidefinite. The equality of gaps 
 the case where the maps vanish on centered functions.
 
 For any movable spin site further condition in this variance on all the other spins.
-When no incident bond is open, the conditional site color is uniform. Given the other
-spins the probability of isolation is at least \((1-p)^4\). The uniform variance is at
-least \(1/q\) times the variance under any law on the colors, by minimizing the mean
-squared distance to a constant. Averaging over sites gives the first inequality in
+Given these spins, write \(w_c\) for the product of incident spin
+weights at color \(c\), \(Z=\sum_c w_c\). Isolation has probability
+\(q/Z\), and the isolated color is uniform. Since
+\(w_c\le(1+v)^4\), minimizing mean squared distance to a constant
+shows that the site variance is at most \((1+v)^4(q/Z)\) times
+the uniform variance. Averaging over sites gives the first inequality in
 \begin{equation}\label{eq:sw}
-  (1-p)^4\,\gap_{\mathrm{spin}}/q
+  (1-p)^4\,\gap_{\mathrm{spin}}
   \ \le\ \gap_{\mathrm{SW}}
   \ \le\ |E|\,\gap_{\mathrm{FK}}.
 \end{equation}
-For the second apply the reversed form to a bond function. Given spins the bonds are
-independent, so its conditional variance is bounded by the sum of its coordinate
-variances given all other bonds and spins. This product variance bound follows by
-revealing coordinates one at a time and applying Jensen's inequality to each martingale
-difference. Dropping the spins from the conditioning increases the averaged variance.
-This proves \eqref{eq:sw}.
+For the second, the reversed bond chain is the \(r=q\) sampler
+when there are no pins. Under a single fixed color it has the same law
+on bonds, by permuting the labels so that the base has that color.
+Alternatively, given spins the bonds are independent, so the reversed
+form is bounded above by the sum of the averaged single-bond variances
+given other bonds and spins. The product variance bound used here and
+above follows by revealing coordinates successively and applying Jensen's
+inequality to the martingale differences. Dropping spins from the
+conditioning proves the upper bound. Both comparisons are form
+inequalities before taking infima.
 
 In particular \eqref{eq:slow} supplies the slow direction on the torus, first for FK and
 then, by~\eqref{eq:sw}, for both spin chains. The single-spin lower bound on the gap in
@@ -1471,24 +1566,109 @@ All scan factors are polynomial. Single-coordinate heat baths are averages of or
 projections, so all the gaps are at most one. This gives the required nonnegative lower
 rate in the zero-rate cases.
 
-For the worst total variation distance \(d_{\mathrm{TV}}(t)\), the spectral bounds are
-\[
-  \tfrac12(1-\gap)^t\le d_{\mathrm{TV}}(t)
-  \le\tfrac12\pi_{\min}^{-1/2}(1-\gap)^t.
-\]
-For the upper estimate expand the centered density in eigenfunctions and use
-Cauchy--Schwarz. For the lower one take a centered eigenfunction of maximum absolute
-value one and start at a maximizer of its absolute value. Finite weights give
-\(-\log\pi_{\min}=O_q(L^2)\). Thus the upper estimate costs at most a polynomial
-multiplier of \(\gap^{-1}\). At positive rate, \(-\log(1-\gap)\sim\gap\) and the fixed
-tolerance \(\epsilon<1/2\) yields the matching lower rate. At zero rate
-\(t_{\mathrm{mix}}\ge1\) suffices. This completes the proof of~\eqref{eq:rate}.
+\subsection{A common test for large total variation distances}
 
-\section{Comparison with a phase partition}\label{sec:phase}
+The spectral expansion of a centered density and Cauchy--Schwarz give
+\[
+ d_{\mathrm{TV}}(t)\le\tfrac12\pi_{\min}^{-1/2}(1-\gap)^t.
+\]
+Here \(\pi\) denotes the invariant law of the chain in question.
+Since \(-\log\pi_{\min}=O_{q,A}(L^2)\), this costs only a polynomial
+factor on top of the inverse gap. At zero rate the lower bound
+\(t_{\mathrm{mix}}\ge1\) for all large \(L\) suffices.
+
+At positive rate we keep the size of the bottleneck. For a reversible
+kernel \(P\) with law \(\mu\), take \(0\le f\le1\) with mean \(s>0\).
+Starting with density \(f/s\) and testing against \(f\) gives
+\[
+ d_{\mathrm{TV}}(t)\ \ge\ \frac{\langle f,P^t f\rangle_\mu}{s}-s
+ \ \ge\ 1-s-\frac{\mu(f-f^2)+t\mathcal E_P(f)}{s}.
+\]
+The worst point start dominates this initial mixture, and
+\(1-\lambda^t\le t(1-\lambda)\) on the spectrum.
+
+Use \(h=1_D\) from Proposition~\ref{prop:gate} and \(s=\pi(D)\).
+For the bond chains take \(f=h\). For both spin chains take
+\(f=\E[h\mid\sigma]\) in the stationary joint law. If \(P_b\) denotes
+the reversed cluster sampler, then
+\[
+ \mu(f-f^2)=\mathcal E_{P_b}(h),\qquad
+ \mathcal E_{\mathrm{SW}}(f)
+ =\langle h,P_b(I-P_b)h\rangle_\pi\le\mathcal E_{P_b}(h).
+\]
+These identities follow by moving the conditional expectations to
+their adjoints. The last inequality uses \(0\le P_b\le I\).
+The form comparisons now bound the error fraction for every chain by
+\(C_q(1+t)|E|\exp[-(m-\eta)L]\). At \(t=\lfloor e^{(m-2\eta)L}\rfloor\),
+\(0<2\eta<m\), the distance is at least \(q/(q+1)-o(1)\).
+Letting \(\eta\downarrow0\) proves~\eqref{eq:rate}. This argument gives
+a range of tolerances, without asserting a cutoff or a threshold at its
+endpoint.
+
+\subsection{Cylinders}\label{sec:cyl}
+
+\begin{corollary}[Boundary rims]\label{cor:cyl}
+On cylinders with circumference \(L\) and width comparable to \(L\),
+both limits in~\eqref{eq:rate} are zero for every fixed
+\(0<\epsilon<1\) and all the indicated chains. Each rim may independently
+be free or wired, with the same pinned color on wired rims for spins.
+For single-spin and Swendsen--Wang dynamics the two pinned colors may
+also be different.
+\end{corollary}
+
+\begin{proof}
+Here \(L\) is the periodic length. The strip argument needs only
+\(A^{-1}\le N/L\le A\) for the width \(N\), since for fixed \(J\)
+all spacings remain comparable to \(L\).
+With a free rim, start there and use Section~\ref{sec:bondpaths}.
+The strips are periodic vertically, the first move has a free left side,
+and the final gap may see a wired or pinned right rim. No paired region
+meets that rim. With two wired rims in FK, separating the hubs changes
+the law by bounded density ratios. This changes the heat-bath gap by at
+most bounded factors, since both variance and each averaged conditional
+variance are infima of mean squared errors against constants or functions
+of the remaining edges. Separate wiring dualizes to a free cylinder,
+up to independent loops. The active-component comparison then applies.
+
+For spins pin the left rim to 1. The color comparison of
+Section~\ref{sec:pinned} is unchanged. In the comparison strip the
+ratio of the sums with right color 2 and right color 1 is now \(x\)
+from Section~\ref{sec:tensions}. Indeed the allowed bond patterns are
+exactly those with physical avoidance, and both weights count only
+components off the terminals. Thus \(L^{-1}\log x\to-m\) both before
+and after shortening the strip by a fixed fraction.
+Under like pins a physical winding in an interior band has probability
+\(1-o(1)\) by Section~\ref{sec:thin}, taking the strips sufficiently
+thin. Given the bonds, a deterministically selected such winding has
+color 1 with probability at least \(1/q\). If \(m=0\), use
+\eqref{eq:tube} for the winding instead.
+
+Use the diagonal-allowed non-1 flood from the left as before.
+Nontraversal is equivalent to a nearest-neighbor winding of 1 sites.
+For example, add a virtual source rim and trace the boundary of the
+reached squares on the cylinder. A separating boundary component
+winds around the cylinder, and the tested neighbors along it give
+the winding by the same corner rule as for the rectangle. On success
+the exposed wall pins the unread side to 1. Wiring a nearer column
+just beyond the band under like pins increases bonds and makes
+avoidance more restrictive, so the transcript comparison of
+Section~\ref{sec:pinned} applies with \(x\) in place of \(Q\).
+It costs \(e^{o(L)}\) to advance each wall, also for arbitrary colors
+at the right cut. The pairing and final gap updates have the same
+conditional laws as there, with the top and bottom identified instead
+of pinned. This gives the single-spin bound. The isolation proof of
+the lower bound in~\eqref{eq:sw} still holds with distinct pins, since
+an isolated movable site has uniform color. The total variation upper
+bound finishes the proof.
+\end{proof}
+
+\section{Exit from the torus barrier events}\label{sec:phase}
+
+\subsection{A comparison with reflected chains}
 
 A comparison with a fixed phase partition clarifies the role of~\eqref{eq:coupled}.
-Consider a finite reversible chain with invariant distribution \(\mu\) and a partition
-into cells of positive mass. Project by averaging the transitions out of each cell under
+Consider a finite reversible chain with invariant distribution \(\mu\) of full support and a partition
+into at least two cells of positive mass. Project by averaging the transitions out of each cell under
 its conditional stationary law. Let \(a\) be the gap of this projection, \(g>0\) a lower
 bound on the gaps within cells when exits are replaced by holding, and \(r\) the maximum
 one-step probability of leaving the current cell. Write \(u\) for the orthogonal
@@ -1510,11 +1690,296 @@ In \eqref{eq:coupled} we instead estimate the cost of creating the first barrier
 show that each continuation has subexponential cost. No lower bound on the gap of a
 chain reflected in \(D\) is assumed or implied by~\eqref{eq:rate}.
 
+\subsection{A killed-chain estimate}
+
+For a reversible chain with stationary law \(\pi\) and a nonempty
+proper set \(H\), write \(\pi_H=\pi(\cdot\mid H)\),
+\(\tau_H=\inf\{t\ge0:X_t\notin H\}\) and \(M_H=\E_{\pi_H}\tau_H\).
+The following discrete-time estimate will also be used for droplets.
+For exponential approximation from stationarity in continuous time
+see Aldous and Fill \cite[Proposition~3.23]{af}.
+
+\begin{lemma}[Exit from a set]\label{lem:kill}
+Consider finite chains indexed by \(L\) with \(0\le P\le I\) as
+operators and \(-\log\pi_{\min}=O(L^2)\). Let \(1-\alpha\) be the
+largest eigenvalue of \(P_H=1_HP1_H\) acting on \(L^2(\pi_H)\).
+Suppose \(\alpha=e^{-\Theta(L)}\) and, for some
+\(0<\gamma\le1\) with \(\gamma^{-1}=e^{o(L)}\),
+\[
+ \gamma\pi(H)\Var_{\pi_H} f\le\mathcal E_P(f)
+ \qquad\text{for every }f\text{ vanishing off }H.
+\]
+Then \(\max_{x\in H}\E_x\tau_H\sim M_H\sim1/\alpha\), and
+\(\alpha\tau_H\) converges under \(\pi_H\) to a mean-one exponential.
+The same mean and law hold from any initial law surviving to
+\(t_0=\lceil L^3/\gamma\rceil\) with probability \(1-o(1)\).
+For such a start, at any \(t\ge t_0\) with \(\alpha t=o(1)\)
+the unrestricted law is within \(o(1)\) of \(\pi_H\) in total variation.
+\end{lemma}
+
+\begin{proof}
+The full gap bound on functions vanishing off \(H\) and the test
+\(1_H\) give
+\[
+ \gap\,\pi(H^c)\le\alpha\le\mathcal E(1_H)/\pi(H).
+\]
+Extend functions on \(H\) by zero. Their full Dirichlet form is
+\(\pi(H)\) times the quadratic form of \(I-P_H\) under \(\pi_H\).
+Thus on functions of conditional mean zero the Rayleigh quotient
+of \(I-P_H\) is at least \(\gamma\).
+The min--max principle bounds all but the top eigenvalue of \(P_H\)
+by \(1-\gamma\). By taking absolute values in the variational problem we obtain a nonnegative unit top eigenvector \(u\). Put
+\(b=\pi_H(u)\). The same form bound gives \(1-b^2\le\alpha/\gamma\).
+Thus
+\[
+ b^2(1-\alpha)^t\le\Pr_{\pi_H}(\tau_H>t)
+   =\langle 1,P_H^t1\rangle_{\pi_H}\le(1-\alpha)^t.
+\]
+Summation and rescaling prove \(\alpha M_H\to1\) and the law.
+
+For any \(x\in H\) the density of the surviving mass after \(t\)
+steps with respect to \(\pi_H\) equals
+\[
+ (1-\alpha)^t u(x)u + R_{x,t},\qquad
+ \|R_{x,t}\|_2\le \pi_H(x)^{-1/2}(1-\gamma)^t .
+\]
+At \(t_0=\lceil L^3/\gamma\rceil\) the error is uniformly \(o(1)\).
+The mass is at most one, so \((1-\alpha)^{t_0}u(x)b\le1+o(1)\).
+Summing survival from \(t_0\) onward, including a residual at most
+\(\|R_{x,t_0}\|_2/\gamma\), gives the maximal mean bound.
+
+For a general initial law average the density formula, assigning
+zero surviving mass to starts outside \(H\). If survival to \(t_0\)
+tends to one, the averaged coefficient of \(u\) there tends to one,
+since \(b\to1\). The geometric evolution thereafter proves the law
+and the mean statement. At the indicated intermediate times the
+surviving density tends to one in \(L^2(\pi_H)\), and the mass that
+has exited is \(o(1)\).
+\end{proof}
+
+\subsection{Starting with a barrier}\label{sec:exit}
+
+Take even \(k\), \(K=k^3\) in Section~\ref{sec:gate}. Let \(D\)
+be its event and \(W\) the complementary dual image of \(D\), translated
+back to the original torus. Thus \(W\) requires primal windings in
+specified bands. These are disjoint decreasing and increasing events,
+respectively, with \(\pi(W)=q\pi(D)\).
+
+\begin{proposition}[Exit with many transverse barriers]\label{prop:exit}
+On the tori of Theorem~\ref{thm:main}, one can take \(k=k(L)\to\infty\)
+sufficiently slowly so that for either \(H=D,W\), for FK heat bath
+and each active-label chain,
+\[
+ M_H=e^{mL+o(L)},\qquad
+ \max_{x\in H}\E_x\tau_H\sim M_H,\qquad
+ \tau_H/M_H\ \Longrightarrow\ {\rm Exp}(1)\quad\text{under }\pi_H .
+\]
+For FK heat bath the same law and mean asymptotic hold from the empty
+state for \(D\) and the full state for \(W\). From the respective
+extremal state at any times with \(L^{-1}\log t\to a\in(0,m)\),
+the law is within \(o(1)\) of \(\pi_H\) in total variation.
+The two FK heat-bath exit times from the respective extremal
+states even have identical laws at each size where the sets are defined.
+\end{proposition}
+
+\begin{proof}
+The two estimates we need, for every function \(f\), are
+\[
+ \mathcal E(1_H)\le e^{-mL+o(L)}\pi(H),\qquad
+ \pi(H)\Var_{\pi_H} f\le e^{o(L)}\mathcal E(f).
+\]
+Both estimates use the full-chain form. The first
+estimate for \(D\) is Proposition~\ref{prop:gate}. It suffices to prove
+the second for \(D\) and single-edge heat bath. Indeed duality preserves
+the conditional law under the map from \(D\) to \(W\), and changes
+the full FK weights by factors between \(1/q\) and \(q\). The same
+comparison holds for each single-edge form by minimization over
+functions of the other edges. Section~\ref{sec:mixing} transfers both
+estimates to the active-label chains.
+
+\step{Skipping creation}
+For fixed large \(k\), partition \(D\) according to its first good
+vertical band, omitting empty cells. Write \(s_i\) for the mass of
+cell \(i\) and \(s=\pi(D)\). Start two independent copies with laws
+conditioned on cells \(i,j\). In each of the \(K\) bands designate a
+narrower band of one fifth the width at its center. Starting with
+the given broad barrier, perform Step~2 of Section~\ref{sec:bondpaths}
+to put a barrier in the next narrow band. Proceed cyclically from
+narrow band to narrow band, ending at the center of the original
+broad band. The first move retains its starting flood. The subsequent
+moves need preserve only the narrow barriers already made. Stop each
+strip in the gap before the next narrow band, leaving margins of
+order \(L/K\). Thus all \(K\) narrow bands are good in both copies.
+Use Steps~3 and 4 on this common grid. Every inverse success probability is
+\(e^{o(L)}\) for fixed \(k\). The order of moves in each copy is
+fixed given \(i,j\), and all strips have width \(O_A(L/K)\).
+
+In Lemma~\ref{lem:paths} the initial density bounds are now
+\(1/s_i,1/s_j\). The same increment proof and~\eqref{eq:blocks}
+bound the expected squared difference of the two initial values by
+\[
+ (s_i^{-1}+s_j^{-1})\exp\{C_{q,A}L/\sqrt K+o_k(L)\}
+ \mathcal E_{\mathrm{FK}}(f),
+\]
+where the remainder divided by \(L\) vanishes at fixed \(k\).
+Averaging with weights \(s_i s_j/s^2\) costs at most \(2K/s\)
+in place of the parenthesis. Now increase \(k\) in successive
+sufficiently long volume ranges so that both displayed form estimates
+hold with errors \(o(L)\) in their logarithms. This works simultaneously
+for the finitely many chains. The paths may leave \(D\).
+
+\step{Exit}
+Apply Lemma~\ref{lem:kill}. Since \(\pi(H^c)\ge1/(q+1)\),
+the full gap and the test \(1_H\) give \(\alpha=e^{-mL+o(L)}\).
+The second estimate gives the required conditional variance bound.
+For single-edge heat bath the extremal start maximizes survival
+at every time by monotonicity. Its survival to \(t_0\) is at least
+that from \(\pi_H\), hence tends to one.
+
+In fact complementary duality intertwines the two killed single-edge
+kernels exactly. Every one-edge neighbor of \(D\) still has a dual
+barrier in each direction, since \(k\ge2\). Its winding rank is
+therefore zero as well. The two weights compared in every heat-bath
+update from \(D\) both acquire the same factor \(q\) under duality.
+\end{proof}
+
+\subsection{The ordered colors}
+
+Successive Swendsen--Wang bond samples use \(r=q\). For single-spin
+heat bath we observe fresh compatible bonds at each time as in
+Section~\ref{sec:time}. Let \(\mu\) denote the joint stationary law.
+On \(W\) the designated horizontal and vertical primal windings
+intersect, so they all have one color. Write \(W_c\) for the event
+that this color is \(c\). Thus \(\mu(W_c)=\pi(D)\).
+
+\begin{corollary}[Single-spin slow modes]\label{cor:colors}
+For integer \(q>4\), the exit mean and conditional stationary law
+in Proposition~\ref{prop:exit} hold on the joint space for each of
+\(D,W_1,\ldots,W_q\), including the maximal mean conclusion. The
+first \(q\) positive eigenvalues of \(I-P_{\rm spin}\), counted
+with multiplicity, are all \(e^{-mL+o(L)}\).
+\end{corollary}
+
+\begin{proof}
+For \(F=\E[f\mid\sigma]\) the joint form is
+\[
+ \mathcal E_J(f)=\E\Var(f\mid\sigma)+\mathcal E_{\rm spin}(F).
+\]
+The joint kernel \(P_J\) acts as the spin kernel on spin functions and vanishes
+on their orthogonal complement. By Section~\ref{sec:mixing} the
+indicator energy bound holds for \(D\), and also for \(W\) by
+the FK comparison under duality. A single spin change cannot go
+directly between different \(W_c\)'s, even when all bonds are
+redrawn. The old configuration has vertical windings in at least
+\(k\ge2\) vertex-disjoint bands. One avoids the updated site, and
+its unchanged sites intersect a new horizontal winding.
+By color symmetry the exit flow of \(W_c\) is therefore \(1/q\)
+times that of \(W\).
+
+For \(H=D\) or \(W_c\) we have
+\[
+ \mu(H)\Var_{\mu_H} f
+ \le 2\mu(H)\Var_{\mu_H} F+2\E\Var(f\mid\sigma).
+\]
+For \(D\) use the joint version of the barrier construction on
+\(F\) and~\eqref{eq:blocks}. For \(W_c\) partition by the first
+vertical winding band as before, writing \(s_i\) for the joint mass
+of cell \(i\) in \(W_c\). After forgetting the bonds the spin density
+in this cell is still bounded by \(1/s_i\), and a
+nearest-neighbor winding of color \(c\) is present in that band.
+The dual translation shifts the edges of these bands by at most a
+lattice spacing, which leaves room for all the narrower bands.
+Use the cylindrical color-wall moves of Corollary~\ref{cor:cyl}
+in the same cyclic order. The initial flood of non-\(c\) sites stops
+at this wall. At each advance the right exterior may have arbitrary
+colors, and after pairing the agreed middle bands separate all gaps.
+This gives the same second form bound, with a common sufficiently
+slow choice of \(k\). Lemma~\ref{lem:kill} now applies to each cell
+\(H\). The color split is essential. On \(W\) a centered indicator of
+the winding color, extended by zero, has nonvanishing conditional
+variance and energy at most \(\mathcal E_J(1_W)\).
+
+The initial law in the exit statement is joint equilibrium conditioned on \(H\).
+Redrawing the time-zero bonds given the same spins changes it by
+total variation \(\E\Var(1_H\mid\sigma)/\mu(H)=o(1)\), by the
+indicator bound. This also preserves the mean asymptotic by the
+maximal mean bound.
+
+Finally, for \(f=\sum_H a_H 1_H\) over these \(q+1\) disjoint sets,
+Cauchy--Schwarz and the energy bounds give
+\[
+ \mathcal E_J(f)\le(q+1)\sum_H a_H^2\mathcal E_J(1_H)
+ \le e^{-mL+o(L)}\|f\|_{L^2(\mu)}^2 .
+\]
+The min--max principle gives at least \(q+1\) eigenvalues this
+small for \(I-P_J\), including the simple zero. The orthogonal
+complement of the spin functions contributes only eigenvalue one.
+Theorem~\ref{thm:main} supplies the matching lower bound on the
+positive eigenvalues. This does not exclude further slow modes.
+\end{proof}
+
+\subsection{The next eigenvalue}
+
+The estimates also isolate what controls the next mode. Take the two
+sets \(D,W\) for FK heat bath or an active-label chain, or the \(q+1\)
+sets \(D,W_1,\ldots,W_q\) for the joint single-spin chain. Denote these
+sets by \(H_i\), their number by \(b\), their union by \(U\), and the
+stationary law by \(\nu\). Write \(T_U\) for the first entrance into
+\(U\), including time zero. List the eigenvalues of \(I-P\) in increasing
+order starting with \(\lambda_0=0\).
+
+\begin{corollary}[Entrance and the next mode]\label{cor:next}
+For the same slowly growing choice of \(k\),
+\[
+ \log\lambda_b^{-1}=
+ \min\big\{mL,\log(1+\max_x\E_x T_U)\big\}+o(L).
+\]
+In particular, if the maximal entrance mean is subexponential, then
+\(\nu(U^c)\le e^{-mL+o(L)}\).
+\end{corollary}
+
+\begin{proof}
+Write \(R=U^c\) and let \(\kappa\) be the least Rayleigh quotient
+of \(I-P\) on functions supported in \(R\). If \(R\) is empty take
+\(\kappa=1\). Otherwise the maximal entrance mean lies between
+\(1/\kappa\) and \(O(L^2)/\kappa\). For the lower bound start with
+density proportional to a nonnegative top eigenfunction of \(P_R\),
+so survival is geometric. For the upper bound sum
+\(\min\{1,\nu_{\min}^{-1/2}(1-\kappa)^t\}\), using the norm of
+the compression and \(-\log\nu_{\min}=O(L^2)\).
+
+Put \(\epsilon_*=\max_i\mathcal E(1_{H_i})/\nu(H_i)
+\le e^{-mL+o(L)}\). The \(b\) indicators and a minimizing function
+on \(R\) have disjoint supports. Their span gives
+\(\lambda_b\le (b+1)\max\{\epsilon_*,\kappa\}\) by Cauchy--Schwarz,
+also trivially if \(R\) is empty. Conversely if \(f\) is orthogonal
+to the indicators, the full-chain form estimates on the cells give
+\(\|1_U f\|_2^2\le e^{o(L)}\mathcal E(f)\). Hence
+\[
+ \kappa\|1_R f\|_2^2\le\mathcal E(1_R f)
+ \le 2\mathcal E(f)+2\|1_U f\|_2^2 ,
+\]
+using positivity of \(P\). This codimension-\(b\) bound gives
+\(\lambda_b\ge e^{-o(L)}\kappa\). Together with
+\(\lambda_b\ge\gap\) this proves the identity. Finally
+\(\kappa\nu(R)\le\mathcal E(1_R)=\mathcal E(1_U)
+\le\epsilon_*\nu(U)\) by counting exits.
+\end{proof}
+
 \section{Prescribed convex droplets and first visits}\label{sec:droplet}
 
 We now study a single interface for random-scan FK heat bath in a free square. Two
 nested circuits specify a droplet, with optional tests of the phases away from its
-boundary. The prescribed shape is fixed throughout the volume limit.
+boundary. We first fix the shape, then allow a union over a compact family.
+
+The distinction from area conditioning in droplet theory is important.
+For example, the ratio weak mixing hypothesis of Alexander
+\cite[(2.3), Theorem~2.1]{alexander} cannot be imposed on the critical
+free state here. Condition on the edges of a distant square perimeter
+being open. This positive-probability event wires the inside, so a
+fixed local test separating the wired and free states has a nonvanishing
+change in the limit. The ratio bound would give a change exponentially
+small in the distance. We use explorations stopped at circuits instead.
 
 \subsection{Statement and conventions}\label{sec:tests}
 
@@ -1522,11 +1987,21 @@ Place the origin near the center of the box, with coordinates rescaled by \(1/L\
 compact convex body \(K\) containing the origin in its interior and strictly inside the
 limiting square. Let \(r(x)=\inf\{a>0:x\in aK\}\). The argument of \(r\) is always in
 rescaled coordinates. If \(K\) contains the disk of radius \(r_0\) centered at zero,
-subadditivity in both directions gives \(|r(x)-r(y)|\le |x-y|_2/r_0\). Fixed radial gaps
-thus give linear separation in lattice units. A circuit surrounds the origin and is
+subadditivity in both directions gives \(|r(x)-r(y)|\le |x-y|_2/r_0\). A radial gap \(h\)
+thus gives separation at least \(r_0 h L\) in lattice units. A circuit surrounds the origin and is
 simple. Its edges must lie in the indicated open annulus \(T(a,b)=\{a<r<b\}\). Bounded
 lattice rounding errors are absorbed by choosing intermediate radii strictly between the
-designated ones.
+designated ones. For a varying tube we require
+\[
+ \delta=\delta_L\longrightarrow0,\qquad L\delta_L\longrightarrow\infty .
+\]
+All intermediate gaps can then be taken proportional to \(\delta_L\).
+For example \(\delta_L=(\log\log L)/L\) is allowed.
+There is no unrestricted extension to bounded lattice widths.
+For \(K=[-1/4,1/4]^2\), a lattice origin and \(\delta_L=1/L\),
+the open primal shell \(1-\delta_L<r<1+\delta_L\) has no vertices
+when \(L\equiv2\pmod4\). The lattice sup radius would have to lie
+strictly within \(1/4\) of \(L/4\).
 
 For finite lists \(z_1,\ldots,z_j\) in cyclic order on \(\partial K\), put
 \(z_{j+1}=z_1\). The anisotropic perimeter is
@@ -1548,8 +2023,8 @@ span contained in \(r>1+4\delta\).
 \end{enumerate}
 
 \begin{theorem}[First visit to a prescribed droplet]\label{thm:drop}
-Let \(K\) and \(A_\delta\) be as above, and let \(T_\delta\) be the first visit to
-\(A_\delta\), including time zero. Write \(\pi\) for the stationary law in the free
+Fix real \(q>4\). For random single-edge heat bath let \(T_\delta\) be
+the first visit to \(A_\delta\) for the prescribed \(K\), including time zero. Write \(\pi\) for the stationary law in the free
 square. Then
 \begin{equation}\label{eq:droplet}
   \begin{aligned}
@@ -1566,47 +2041,89 @@ Here \(\lim^\pm\) denotes either the inner liminf or the inner limsup. Each give
 same answer after the outer limit. We do not assert that the inner limit exists for
 every fixed tube width.
 
-The same exponent holds for the mean from the all-closed state. For each sufficiently
-small fixed \(\delta\), the first-visit time divided by its own mean converges in law to
-a mean-one exponential from stationarity and from the all-closed state. Dropping the
-third requirement leaves all these conclusions valid. Exchanging lattices gives the
-corresponding disordered droplet for wired FK, with the all-open start replacing the
-all-closed start.
+The same exponent holds for the mean from the all-closed state.
+For every varying tube as above all three rates and the
+all-closed rate converge to the same value in the single limit
+\(L\to\infty\). For these tubes and for every sufficiently small fixed
+\(\delta\), the first-visit time divided by its own mean converges in
+law to a mean-one exponential from stationarity and from the all-closed
+state. Dropping the third requirement leaves all these conclusions valid.
+Exchanging lattices gives the corresponding disordered droplet for
+wired FK, with the all-open start replacing the all-closed start.
 \end{theorem}
 
 \subsection{A lower bound from nested circuits}\label{sec:nested}
 
-Consider a finite subgraph \(D\) with free boundary containing a solid neighborhood
-through radius \(b+\eta\), for fixed \(\eta>0\). Write \(p_D(a,b)\) for its probability
-of a primal circuit in \(T(a,b)\). For every \(a<t<b\) we claim
+We give two elementary tube estimates. They are also useful when the
+width grows too slowly for a union bound on crossings of the full tube.
+Let \(w=L\delta\to\infty\), with \(\delta\) fixed and small or tending
+to zero. In this subsection all shells are at radii bounded above and
+bounded away from zero, and each specified gap is at least a fixed
+positive multiple of \(\delta\). Work in a free domain containing a
+solid neighborhood of the shells.
+
+\step{The cost of a path in a narrow tube}
+For every \(\eta>0\) there is a constant \(C_\eta\) such that for
+integer points at displacement \(z\) one can require a connection in
+the \(C_\eta\)-neighborhood of their segment at cost at most
+\[
+ \xi(z)+\eta |z|_2+C_\eta
+\]
+in the negative logarithm, under free boundary. Indeed, for each unit
+direction \(u\), choose a large integer \(n\) and \(y\in\Z^2\) with
+\(|y/n-u|\) small and \(b(y)/n\) close to \(\xi(u)\). First approximate
+\(u\) by a rational vector, then take a large multiple. A fixed finite
+box realizes this probability up to an arbitrarily small extra cost
+per unit length. For any direction near \(u\), subdivide the segment
+in lengths \(n\) and round the subdivision points. At each step use
+the box for \(y\) and correct the endpoint by prescribed edges.
+For direction \(u'\) the extra length is at most
+\(\sqrt2 n|u'-y/n|_2+4\) per step. Choose the approximation and
+neighborhood small and \(n\) large, using the Lipschitz bound on
+\(\xi\) and finite energy. Association multiplies the probabilities.
+The remainder has bounded cost. A finite cover of the circle gives the
+claimed uniform constants.
+
+Subdivide \(Lt\partial K\) by Euclidean arclength into
+\(O_K(L/w+1)\) arcs of length at most \(\gamma w\), where \(\gamma>0\)
+is sufficiently small compared to the available margins. Use the preceding
+connections on the chords with rounded endpoints. Each arc, chord and
+replacement path lies in a common ball within the tube, avoiding zero.
+Thus the concatenation has winding one. Its chord costs sum to at most
+\(Lt\perim(K)+O_K(L/w+1)\) by definition and rounding. Taking \(L\to\infty\)
+before \(\eta\downarrow0\) gives a primal circuit in the tube at cost at
+most \(Lt\perim(K)+o(L)\).
+
+\step{Dual circuits under free boundary}
+In the same setting a dual circuit costs \(o(L)\). Use the same
+subdivision on the dual grid and replace each short chord by two
+coordinate segments in the ball, reducing \(\gamma\) if necessary.
+Fix \(0<\lambda\ll\gamma\). Along a segment longer than
+\(4\lambda w\), ask for a longitudinal dual crossing in a rectangle
+of width \(\lfloor\lambda w\rfloor\) between its ends. A failure needs
+a transverse primal connection, with probability at most
+\(O_K(w^4)\exp[-m(\lambda w-O(1))]\) by~\eqref{eq:norm}. Join all possible
+endpoints to the specified ends by \(O(\lambda w+1)\) prescribed dual
+edges. On shorter segments prescribe the segment. The events are
+decreasing in primal bonds, so association gives total cost
+\(O_{q,K,\gamma}(\lambda L+L/w+1)+o(L)\), since \(w\le L\).
+Let \(\lambda\downarrow0\). The winding argument is unchanged.
+This construction uses only bonds in the chosen tube.
+
+\begin{lemma}[Nested circuits]\label{lem:half}
+Let \(p_D(a,b)\) be the probability of a primal circuit in \(T(a,b)\)
+in a finite free domain \(D\) containing the solid region through
+\(b+c_0\delta\) for some fixed \(c_0>0\). For \(a<t<b\) with the
+above separation,
 \begin{equation}\label{eq:half}
-  \limsup_L -L^{-1}\log p_D(a,b)
-  \le t\perim(K)/2.
+ -L^{-1}\log p_D(a,b)\le t\perim(K)/2+o(1).
 \end{equation}
-We include the geometry of this estimate. A single prescribed tube about \(t\partial K\)
-supports a winding walk with probability at least \(\exp[-Lt\perim(K)-o(L)]\) in a free
-subgraph containing that tube. To see this, choose a sufficiently fine inscribed polygon
-and perturb its vertices to rational coordinates, keeping it and sufficiently small
-neighborhoods of its sides in the tube. It still winds once and its cost is at most
-\(t\perim(K)+\epsilon\). This approximation follows by continuity of the radial
-parametrization \(u\mapsto u/r(u)\) on the circle.
+\end{lemma}
 
-For each rational side use \eqref{eq:tube} in its direction with deterministic rounded
-endpoints, allowing a bounded number of extra edges at the ends. The translated boxes
-along a segment lie in a convex neighborhood of that segment avoiding the origin. Thus
-each replacement is homotopic to its segment relative to the endpoints. Association,
-decomposition into simple circuits and \(\epsilon\downarrow0\) prove the estimate.
-
-Choose radii \(a<s_1<s_2<s_3<t<s_4<s_5<b\). Ask for a dual circuit \(F\) in
-\(T(s_1,s_2)\) and a primal circuit \(E\) in a small tube about \(t\partial K\) in
-\(T(s_3,s_4)\). Under the free law \(F\) has probability \(1-o(1)\). Indeed flood primal
-edges from all vertices inside a radius strictly between \(s_1,s_2\). Failure to get a
-surrounding dual boundary in the shell requires a connection of linear span, ruled out
-by~\eqref{eq:norm}. This argument can be confined to the shell. The boundary assertion
-follows by taking the union of the closed unit squares around reached lattice vertices.
-Its boundary is made of duals of closed edges and contains a surrounding cycle. The same
-assertion holds with inside and outside interchanged, and on the other lattice.
-
+Choose radii \(a<s_1<s_2<s_3<t<s_4<s_5<b\) with the same separation.
+Ask for a dual circuit \(F\) in \(T(s_1,s_2)\) and a primal circuit
+\(E\) in \(T(s_3,s_4)\) about \(t\partial K\). By the dual construction
+\(\Pr_D(F)\ge e^{-o(L)}\).
 The neighborhood used for \(E\) is disjoint from the edges tested for \(F\). Conditional
 on any assignment there, the edges available for \(E\) dominate free on the tube. Thus
 \[
@@ -1634,12 +2151,23 @@ This proves \eqref{eq:half}. The two factors come from opposite sides of one
 exploration. No assumption of independence between the original circuit events was made.
 
 \step{The two bulk tests}
-In the free square first flood primal edges from all vertices outside \(r=1+5\delta/2\).
-With probability \(1-o(1)\) the reached set stays outside \(1+9\delta/4\) and the
-exterior phase test passes, by~\eqref{eq:norm}. This transcript supplies the required
-outer dual circuit. The remaining law is free and contains a solid region through
-\(1+2\delta\). Use \eqref{eq:half} with \(t=1\) for the inner primal circuit. The bound
-is uniform by taking the smaller deterministic free domain.
+In the free square ask for an outer dual circuit between
+\(1+9\delta/4\) and \(1+5\delta/2\), together with the exterior phase
+test. The latter has probability \(1-o(1)\) by~\eqref{eq:norm}.
+By association and the dual construction the joint cost is \(o(L)\).
+Flood primal edges from all vertices outside \(1+11\delta/4\).
+On this joint event the flood stays outside \(1+9\delta/4-O(1/L)\)
+and the exterior test passes. Retain only these two transcript conditions.
+The test uses edges between sources, which are all read. The closed edge
+boundary supplies a dual circuit in the required outer shell. Indeed
+the boundary of the union of unit squares centered at the unreached
+vertices is made of duals of closed edges. Decomposing it into simple
+cycles gives one surrounding the origin. This also justifies the
+interchanged boundary argument for \(S_0\) above.
+
+The remaining law is free and contains a solid region through
+\(1+2\delta\). Apply~\eqref{eq:half} with \(t=1\) to the inner primal
+circuit, using the smaller deterministic domain for uniformity.
 
 The interior phase test costs only a \(1-o(1)\) factor here. Indeed perform the inward
 dual flood just used, starting beyond \(1+\delta\) but inside \(1+2\delta\). On the
@@ -1662,8 +2190,7 @@ prescribing the bonds on which \(A_\delta^0\) depends, the conditional probabili
 by free comparison in the dual on a solid smaller domain and~\eqref{eq:half}. The latter
 domain can end, for example, at \(1-3\delta/2\). It contains the full extra tube and
 uses no bond deciding the original circuits, whose radii exceed \(1-\delta\). This
-disjointness is why we dropped the bulk tests before conditioning. The gap in radii is
-fixed before \(L\to\infty\).
+disjointness is why we dropped the bulk tests before conditioning. In lattice units the gap tends to infinity.
 
 On \(A_\delta^0\cap F_0\) flood primal edges from both the core \(r\le1-4\delta\) and
 the exterior \(r\ge1+4\delta\). The inner flood cannot escape its inner dual circuit,
@@ -1703,7 +2230,10 @@ Divide by the conditional lower bound \eqref{eq:inner}. For the fixed list this 
   \ge\sum_{i=1}^j\xi(z_{i+1}-z_i)
   -\tfrac12(1-5\delta/2)\perim(K)-O_{q,K,j}(\delta).
 \]
-Now send \(\delta\downarrow0\), with the directions still fixed. Any finite list can be
+For varying tubes the same bound on \(-L^{-1}\log\pi(A_\delta^0)\)
+holds before taking limits with an additional \(o(1)\) error. The
+endpoint margins of the sector paths are \(O_K(\delta L+1)\) in
+either case. Now send \(\delta\downarrow0\), with the directions still fixed. Any finite list can be
 refined to have gaps below \(\pi\) without reducing the sum. Taking the supremum over
 directions proves the missing lower bound on the cost, even for \(A_\delta^0\). This
 argument explains why the extra inner circuit is only an auxiliary event. Bounding a
@@ -1712,57 +2242,39 @@ factor of two.
 
 \subsection{Time scale and law of the first visit}\label{sec:time}
 
-Write \(s=\pi(A_\delta)\), \(g=\gap\), and \(B=A_\delta^c\). For each sufficiently small
+Write \(s=\pi(A_\delta)\), \(g=\gap\), and \(B=A_\delta^c\). For varying tubes and for each sufficiently small
 fixed \(\delta\) the preceding bounds give \(e^{-CL}\le s\le e^{-c' L}\) for positive
 constants. For the upper bound on \(s\) take a fixed fine list of directions before
-choosing the maximum allowable \(\delta\). By \eqref{eq:rate}, \(g^{-1}=e^{o(L)}\). For
-\(f\) supported on \(B\),
+choosing the maximum allowable \(\delta\). By \eqref{eq:rate}, \(g^{-1}=e^{o(L)}\). For the
+compression to \(B\), the bounds in the proof of Lemma~\ref{lem:kill}
+give
 \[
-  \langle f,(I-P)f\rangle\ge g s\|f\|^2
+ gs\le\alpha\le s/(1-s).
 \]
-by Cauchy--Schwarz on its mean. Let \(1-\alpha\) be the largest eigenvalue of the
-compression \(P_B=1_B P1_B\) acting on \(B\). Testing \(1_B\) gives
-\(gs\le\alpha\le s/(1-s)\). A unit nonnegative top eigenvector \(u\) exists by
-maximizing the Rayleigh quotient and taking absolute values. The gap inequality on the
-full space gives
+The lemma applies with \(\gamma=g\), since
+\(\Var_\pi f\ge\pi(B)\Var_{\pi_B}f\). The first visit includes time
+zero, so the stationary survival is exactly
+\((1-s)\Pr_{\pi_B}(\tau_B>t)\) for \(t\ge0\). In particular
+\(\alpha\E_\pi T_\delta\to1\), and
 \[
-  \langle 1_B,u\rangle^2\ge1-\alpha/g=1-o(1).
+ L^{-1}\log\E_\pi T_\delta=-L^{-1}\log s+o(1).
 \]
-The survival probability from stationarity is \(\langle 1_B,P_B^t1_B\rangle\).
-Positivity of the compression and the bound \(1-\alpha\) on its spectrum give
-\[
-  (1-\alpha/g)(1-\alpha)^t
-  \le\Pr_\pi(T_\delta>t)\le(1-\alpha)^t,\qquad t\ge0.
-\]
-At time zero the survival probability is \(1-s\). Summing from \(t=0\) yields
-\[
-  1-\alpha/g\le\alpha\E_\pi T_\delta\le1 .
-\]
-In particular the contribution of the residual spectrum to the mean, multiplied by
-\(\alpha\), is at most \(\alpha/g=o(1)\). Thus \(\alpha\E_\pi T_\delta\to1\), and the
-pointwise bounds give the exponential law normalized by the actual mean. Since
-\(gs\le\alpha\le s/(1-s)\), we have \(L^{-1}\log\E_\pi T_\delta=-L^{-1}\log s+o(1)\).
+For the empty start the chance of a hit by \(t_0=e^{o(L)}\)
+is exponentially small. At each step the law is dominated by
+stationarity by common updates. A necessary primal circuit is
+increasing and has linear span, exponentially rare by~\eqref{eq:norm}.
+The lemma gives the asserted laws and asymptotic equivalence of
+the stationary, all-closed and maximal means. This proves
+\eqref{eq:droplet} and its single-limit version, also for
+\(A_\delta^0\). The wired statement follows by planar duality,
+using the free face square and its dual circuit tests. Any extra
+independent perimeter coordinates give only a holding probability
+\(O(1/L)\) in the projected random scan.
 
-\step{Other initial laws}
-For a uniform mean bound run for \(t_0=e^{o(L)}\) steps so the full transition density
-from any start lies between \(1-o(1)\) and \(1+o(1)\) relative to \(\pi\). The spectral
-expansion bounds the pointwise relative error by \((1-g)^{t_0}/\pi_{\min}\). One can
-take \(t_0=\lceil L^3/g\rceil\). Ignoring earlier hits gives
-\(\max_x\E_x T_\delta\le t_0+(1+o(1))\E_\pi T_\delta\).
-
-Starting empty, the chance of a hit by \(t_0\) tends to zero. At each step the law is
-dominated by stationarity by common updates, and the necessary primal circuit is
-increasing and implies a connection of linear span, exponentially rare by~\eqref{eq:norm}.
-For all \(t\), survival to \(t_0+t\) differs from the survival probability for a fresh
-run of length \(t\) started from the law at \(t_0\) by at most the probability of an
-early hit. This proves the exponential law on scale \(1/\alpha\). Integrating up to any
-fixed multiple of that scale and then letting the multiple grow gives the matching lower
-bound on the mean, since the uniform upper bound already holds. This proves
-\eqref{eq:droplet}, with the same argument for \(A_\delta^0\).
-
-\step{Observations in the spin chains}
-The stationary and worst-mean statements of~\eqref{eq:droplet} and the stationary
-exponential law hold also for the successive bond samples of Swendsen--Wang, and for the
+\step{Other dynamics}
+The stationary and worst-mean statements and the stationary exponential
+law, including for varying tubes, hold also for the active-label
+dynamics, the successive bond samples of Swendsen--Wang and the
 following observation of single-spin heat bath. At every time, including zero, draw
 fresh independent compatible bonds conditionally on the current spins, without feeding
 them into the spin updates. For Swendsen--Wang the observed bonds evolve by the reversed
@@ -1770,8 +2282,8 @@ sampler of Section~\ref{sec:mixing}, with the same gap and positive semidefinite
 
 For the fresh observations the joint kernel ignores the old bonds and acts as the spin
 kernel on spin functions, and as zero on their orthogonal complement. It is reversible,
-positive semidefinite and has the spin gap. Both stationary bond marginals are FK. The
-same compression and uniform density arguments therefore apply. For the worst mean one
+positive semidefinite and has the spin gap. All stationary bond marginals are FK. The
+same compression argument therefore applies. For the worst mean one
 may also maximize over starting spins alone with the prescribed conditional first
 observation. This dominates the stationary average and is bounded by the joint worst
 mean. The all-closed start argument above is specific to the monotone bond heat bath.
@@ -1787,6 +2299,24 @@ translated edge using a supporting point of \(t\W\), together with the original 
 fills its strip apart from \(O(t)\) neighborhoods of the vertices. The outward
 supporting half-planes bound the rest with an \(O_C(t^2)\) area error.
 
+The area in fact satisfies
+\[
+ |C+t\W|=|C|+t\perim(C)+t^2|\W|.
+\]
+For two polygons the edge vectors of their sum are the two lists in
+angular order, with parallel vectors combined, as seen by adding
+supporting faces. Its vertices therefore depend affinely on \(t>0\).
+The signed area formula is quadratic, with leading coefficient
+\(|\W|\) by scaling and linear coefficient as just computed for the
+second polygon's support function. Approximate \(\W\) by polygons
+and pass to the limit by uniform convergence of their support functions
+and convergence of areas. For a general convex \(C\) take nested
+inscribed polygons dense on its boundary. Their perimeters converge
+to the defining supremum by the triangle inequality and continuity.
+The areas here converge by convexity, since Hausdorff approximations
+to a body with an interior disk are sandwiched between dilates with
+factors tending to one about the disk center.
+
 For planar convex bodies \(U,V\), \(|U+V|^{1/2}\ge |U|^{1/2}+|V|^{1/2}\). Normalize the
 two areas to one and take their convex combination with weights \(1-\theta,\theta\).
 Parametrize their vertical sections by the fraction \(s\) of area to the left. At the
@@ -1798,34 +2328,95 @@ normalization. Applying this inequality and differentiating yields
 \[
   \perim(C)\ge 2\sqrt{|C|\,|\W|}.
 \]
-Approximate any convex body by nested inscribed polygons with vertices dense in its
-boundary. Their areas converge by interior exhaustion and their perimeters converge to
-the defining supremum by the triangle inequality and continuity.
+Equality holds for \(\W\) by the area polynomial, and only for its
+translates and positive dilates. Indeed equality makes the area
+inequality an equality for \(C,\W\) at every scale. After area
+normalization the product in the section argument must equal one
+for each \(s\in(0,1)\), so \(a=b\). Hence the horizontal coordinates
+of the two quantiles differ by a constant. Translate the centroids to
+zero, which makes the constant zero by integration. Apply this to
+every direction. The projection intervals agree, and thus the bodies
+have the same support function.
 
-For \(\W\) itself one has equality. To check the reverse bound, approximate it from
-outside by polygons whose supporting lines are those of \(\W\) at a growing dense list
-of normals. They converge in Hausdorff distance by compactness and the support
-characterization. Their \(\xi\)-perimeters equal twice their areas by the triangle area
-formula at the origin. Each finite list of boundary points of \(\W\) is approached by
-ordered radial boundary points of these polygons. Hence \(\perim(\W)\le 2|\W|\).
-Homogeneity finishes the claim.
+\begin{corollary}[A family of possible shapes]\label{cor:family}
+Let \(\mathcal K\) be a nonempty Hausdorff-compact family of convex
+bodies as in Section~\ref{sec:tests}. For a varying tube put
+\(A=\bigcup_{K\in\mathcal K} A_{\delta_L}(K)\). The conclusions of
+Theorem~\ref{thm:drop} for these tubes hold for \(A\) with rate
+\(\tfrac12\min_{\mathcal K}\perim(K)\), also without the two bulk tests.
+If every body has area \(a\) and the family contains a translate of
+the scaled Wulff body, the rate is \(\sqrt{a|\W|}\).
+At equilibrium conditioned on \(A\), and at the first visit from
+stationarity or the all-closed state for free FK heat bath, every
+witnessing shape lies within any fixed positive Hausdorff distance
+of the minimizers except with exponentially small probability.
+\end{corollary}
 
-The minimum time exponent for this family of tests of area \(a\) is therefore
-\(\sqrt{a|\W|}\) when the scaled minimizer fits. This conclusion concerns the rate for
-each prescribed macroscopic shape. A union over arbitrary fluctuating shapes, or a law
-for the subsequent motion of a realized interface, would require additional estimates.
+\begin{proof}
+Compactness gives a common interior disk at zero and a uniform margin
+from the box. The area polynomial gives continuity of \(\perim\).
+A single minimizing body gives the probability lower bound.
+For the upper bound fix a small \(h>0\). Choose a finite net in the family
+such that each body lies between the dilates \(1\pm h/4\) of a net
+member. This is possible by support functions and the common disk.
+For large \(L\) both witnessing circuits lie in \(T(1-h,1+h)\)
+of that member, with the dual circuit outside the primal one.
+
+Repeat Section~\ref{sec:annulus} with \(\delta=h\) for this enlarged
+event. The extra inner circuit uses disjoint bonds, and it and the
+outer dual circuit protect the primal one in the double flood.
+Use one finite list of directions for the net, chosen to approximate
+the perimeters uniformly over the whole family. Such a list follows
+by continuity, compactness and common refinement of finitely many
+lists. The error constants in the sector estimate are uniform by the
+common interior disk and box bound. Summing over the fixed net and
+then letting \(h\downarrow0\) proves the rate, as the approximation
+error was arbitrary. The same proof for the closed subfamily outside
+a neighborhood of the minimizers gives an exponentially smaller
+probability if that subfamily is nonempty. Finally a primal circuit
+around the common smaller disk is necessary for every witness, so
+the early-hit and spectral arguments of Section~\ref{sec:time} apply.
+
+Write \(I\) for the minimum rate. The probability of any witness
+outside the neighborhood is at most \(e^{-(I+c)L}\) at equilibrium
+for some \(c>0\) and large \(L\). Up to \(n=\lfloor e^{(I+c/2)L}\rfloor\)
+steps use a union bound. From the empty state the first \(t_0\)
+steps have exponentially small hit probability, and thereafter the
+unrestricted density is at most two relative to equilibrium by
+\((1-g)^t/\pi_{\min}=o(1)\) for \(t\ge t_0\). A first visit after
+\(n\) is exponentially unlikely by Markov's inequality and the mean
+estimate. This proves the first-visit assertion.
+\end{proof}
+
+This minimization refers to a union of circuit tests. It imposes no
+law on the subsequent evolution of an interface.
 
 \section{An elementary positivity bound for large cluster weights}\label{sec:positive}
 
-We give a direct proof of \(m>0\) for all real \(q\ge2^{192}\). This threshold belongs
-only to the elementary argument below. The rate identity \eqref{eq:rate} holds
-throughout the stated range \(q>4\).
+\begin{proposition}[An elementary mass bound]\label{prop:mass}
+For real \(q\ge4\) put \(z=q^{-1/4}\),
+\(b=1+z/2+\sqrt{4+z^2/4}\) and \(\lambda=2+\sqrt5\). Then
+\[
+ \tfrac12\log q-2\log(b\lambda)\ \le\ m\ \le\ \log(1+\sqrt q).
+\]
+\end{proposition}
+
+The upper bound follows by prescribing a straight path. In particular
+\(m=\tfrac12\log q+O(1)\) as \(q\to\infty\). The lower bound gives
+positivity whenever \(zb\lambda<1\), in particular for \(q\ge13^4\)
+since then \(b<76/25\) and \(\lambda<106/25\).
+The asymptotic itself follows also from \cite[Theorem~1.2(3)]{decay}
+and \(\xi(1,1)\le2m\). Indeed in their formula
+\(\ell=\operatorname{arcosh}(\sqrt q/2)=\tfrac12\log q+O(1/q)\),
+and replacing \(\tanh(j\ell)\) by one in the alternating series
+costs \(O(e^{-2\ell})\), leaving \(-2\log 2\) for the series term.
+We give an independent proof by reflection and two boundary paths.
 
 Call a unit face bad if its four bounding edges are neither all present nor all absent.
 We claim in the infinite free state
 \begin{equation}\label{eq:bad}
   \Pr(\text{all faces of }S\text{ bad})
-  \le (4q^{-1/24})^{|S|}
+  \le (zb)^{|S|}
 \end{equation}
 for every finite set \(S\) and \(q\ge4\). We give the reflection details so the
 assertion also applies to nonintegral \(q\).
@@ -1837,7 +2428,7 @@ half-plane. Indeed take a symmetric free rectangle. Fix the bonds on the reflect
 line. Each half configuration induces a noncrossing partition of the line vertices. Its
 weight away from the line, counting only clusters missing the line, is a factor
 belonging to that half. The remaining component weight is \(q^{|\alpha\vee\gamma|}\), a
-positive matrix by Section~\ref{sec:wired}, including when we restrict the partitions to
+positive matrix by Appendix~\ref{sec:transfer}, including when we restrict the partitions to
 contain the fixed line bonds. We count the line bonds once, sum these positive forms and
 exhaust the plane by symmetric rectangles. Horizontal lines work as well.
 
@@ -1866,25 +2457,60 @@ rows with exactly the same test on \(M\) consecutive faces. This proves the stat
 of the two limits.
 
 \step{Counting missing edges}
-In a free \(M\times N\) rectangle of faces, divide weights by the empty weight. An open
-component with \(s\ge2\) vertices and \(e\) edges contributes \(q^{1-D/4}\) with
-\(D=4s-2e\). It has \(D\ge6\) by the two missing horizontal ends in each occupied row
-and two vertical ends in each occupied column, so \(1-D/4\le-D/12\). Every bad face has
-at least two corners incident with both a present and a missing edge. Each such vertex
-contributes at least one to the sum of the deficits and belongs to at most four faces.
-Hence the weight ratio is at most \(q^{-MN/24}\) when all faces are bad. There are
-\(2^{2MN+M+N}\) patterns. Any exterior identifications can change the normalized
-estimate by at most \(q^{O(M+N+1)}\) by the boundary component count. The bound passes
-to the free limit and then to~\eqref{eq:bad}.
+In a free \(M\times N\) rectangle of faces divide weights by the empty
+weight. A component with \(s\ge2\) vertices and \(e\) open edges
+contributes \(q^{1-D/4}\), where \(D=4s-2e\). Around each vertex \(x\)
+of the component count the changes \(t_x\) of edge status in cyclic
+order, counting edges outside the rectangle as absent. Then
+\[
+ \sum_x t_x\le 2D-8.
+\]
+Indeed \(2(4-\deg x)-t_x\) is twice the number of adjacent pairs
+of absent edges at \(x\). For each of the four choices of signs,
+a vertex of the component maximizing \(\pm x_1\pm x_2\) supplies
+one such pair. Even at a repeated vertex these pairs are distinct.
+Each bad face needs at least two changes, and each change belongs to
+at most one face. A face with alternating bonds needs four.
+If all faces are bad and \(a\) of them alternate, this gives
+\(\sum(D-4)\ge MN+a\). The weight ratio is at most \(z^{MN+a}\).
+
+Sum the extra weights \(z^a\) one row at a time. With bottom edge
+absent, the matrix indexed by presence of the left and right edges
+of a face, summing over the top edge, is
+\[
+ \begin{pmatrix}1&2\\2&1+z\end{pmatrix}.
+\]
+Indeed the all-absent choice is excluded and the alternating choice
+gets weight \(z\). With bottom edge present reverse both indices.
+Both operator norms are \(b\). For each fixed bottom row of bonds
+the sum over the new row and all vertical bonds is at most \(2b^M\)
+by multiplying these matrices between all-ones vectors. Allowing all
+\(2^M\) initial rows gives, in any exterior wiring, a probability at most
+\[
+ q^{O(M+N+1)}\,2^{M+N}(zb)^{MN}.
+\]
+Here the wiring cost uses only the number of boundary vertices.
+Exhaustion and the two limits above prove~\eqref{eq:bad}.
 
 \step{Circuits and the free state}
-For \(q\ge2^{192}\) put \(u=4q^{-1/24}\), so \(48u\le3/4\). Paths of distinct bad face
-centers with successive sup distances at most three therefore have probability at most
-\(u(48u)^{j-1}\) for existence from a given face with \(j\) vertices. There are almost
-surely arbitrarily large surrounding circuits of nearest-neighbor \emph{good} face
+Put \(u=zb\). Assume
+\(u\lambda<1\), since otherwise nonnegativity suffices.
+On face centers use adjacency at sup distance one. A shortest path
+in any induced subgraph has no shortcuts. After an axial step it
+can continue with at most one axial and two diagonal steps to choose
+from, and after a diagonal step with at most two axial and three
+diagonal choices. Indeed exclude the entire unit sup ball about the
+penultimate center. The matrix
+\(\left(\begin{smallmatrix}1&2\\2&3\end{smallmatrix}\right)\)
+has largest eigenvalue \(\lambda\). Hence from a fixed face the
+probability of a shortcut-free bad path of \(j\) vertices is at most
+\(C(u\lambda)^j\), by~\eqref{eq:bad}.
+
+There are almost surely arbitrarily large surrounding circuits of nearest-neighbor \emph{good} face
 centers. Indeed on square annuli of radii \(R,2R\) the four rectangular crossings used
 in Section~\ref{sec:limits} fail only if some rectangle admits a diagonal-allowed chain
-of bad sites of length at least \(R-O(1)\), by the site separation in
+of bad sites across the short direction. A shortest such chain has
+no shortcuts and at least \(R-O(1)\) vertices, by the site separation in
 Section~\ref{sec:pinned}. Union bound over starting points and then sum over dyadic
 \(R\).
 
@@ -1904,41 +2530,230 @@ Percolation is a tail event. If it occurred almost surely, the dual would also p
 almost surely, since the dual of the free limit is wired and dominates the free law.
 This contradiction proves absence of an infinite open cluster.
 
-Finally a finite nontrivial open cluster of sup diameter \(D_0\) containing zero has an
-outer edge boundary traced by a surrounding dual circuit of closed bonds. To see it,
-fill the bounded holes in the union of the unit squares centered at the cluster vertices
-and trace its outside perimeter. At contacts keep the unbounded component on the
-outside. Equivalently decompose the even boundary into simple cycles and choose one
-surrounding the origin. Since the cluster is connected and cannot cross a closed cut,
-the surrounding cycle encloses the whole cluster.
+Finally let a finite nontrivial cluster containing zero have sup
+diameter \(D_0\). Take the faces incident to an open edge of this
+cluster. They form a nearest-neighbor connected set of faces. Indeed
+the two faces at each such edge are adjacent and successive open
+edges at a vertex give intersecting or adjacent pairs. Every face on
+its inner boundary towards the unbounded complement is bad. If all
+its sides were open they would belong to the cluster, so the neighboring
+face across the boundary would also be in the set.
 
-Each crossed bond has a cluster endpoint with an open incident edge, hence an incident
-bad face by going around that vertex. The selected bad faces at consecutive perimeter
-steps are at sup distance at most three, because the two bonds border a common face.
-Their connected set has diameter at least \(D_0-O(1)\) and lies within distance
-\(D_0+O(1)\) of zero. It contains a simple path of at least \(D_0/3-O(1)\) faces in the
-range-three graph. Summing the path bound over \(O((D_0+1)^2)\) starting points and then
-\(D_0\ge j\) proves
+\step{The two sides of the cluster}
+Write \(F\) for this face set and \(U\) for the infinite
+nearest-neighbor component of its complement. The outer sides, those
+between \(F\) and \(U\), form a single perimeter walk. Indeed fill
+the finite holes and follow the outer face of the resulting connected
+grid graph. At a corner the four incident faces cannot alternate
+between \(F\) and \(U\). Otherwise paths in the two connected sets
+would join opposite pairs without crossing. Thus consecutive outer
+sides of a single face meeting at a corner follow one another in the
+walk.
+
+The only way the walk could visit a face of \(F\) in two separate
+runs is for exactly two opposite sides to be outer. Suppose these
+are the east and west sides of a face \(z\). Join its east and west
+neighbors by a simple path in \(U\) and close it through \(z\).
+This dual Jordan curve crosses no edge of the cluster, since every
+crossed edge touches a face in \(U\). If neither the north nor the
+south neighbor is in \(U\), follow the two vertical rays of face
+centers from \(z\) to their first other faces in \(F\). Both hits
+exist, since each intervening hole is finite and has no side in
+common with \(U\). Both rays up to these hits avoid the curve after
+leaving \(z\), so the hits are on opposite sides. Their closed
+faces miss the curve, which runs through centers and side midpoints
+of \(U\) and \(z\) only. Each hit contains
+a cluster edge whose endpoints are on its side of the curve, a
+contradiction. The other orientation follows by rotation.
+
+Consequently, on collapsing consecutive repetitions in cyclic order,
+the boundary faces are distinct, bad and successively sup adjacent.
+They include two faces at distance at least \(D_0-O(1)\) by taking
+opposite extremes. For large \(D_0\) the two arcs between them have
+disjoint interiors. In each arc take a shortest path in the graph
+induced by its faces. Both paths are shortcut-free. For \(j_1,j_2\)
+vertices they require \(j_1+j_2-2\) distinct bad faces. We apply
+\eqref{eq:bad} only to pairs with common endpoints and disjoint
+interiors. For counting we may include all path pairs. Starting at
+one of \(O((D_0+1)^2)\) possible faces, sum the path counts and
+\eqref{eq:bad} over \(j_1,j_2\ge D_0-O(1)\). The result is at most
+\(C_q(D_0+1)^2(u\lambda)^{2D_0}\). Summing over \(D_0\ge j\) proves
+\(m\ge-2\log(u\lambda)\).
+
+\step{Keeping the displacement}
+One can sharpen the counting bound without changing the argument.
+Let \(c_n(t)\) sum \(e^{t x_1}\) over all shortcut-free paths of
+\(n\) steps from zero ending at \(x\), with the endpoint summed too.
+For \(t>0\),
 \[
-  m\ \ge\ \tfrac13\log(1/(48u))>0 .
+ u^n c_n(t)<1\ \text{ for some }n\ge1
+ \quad\Longrightarrow\quad m\ge 2t .
 \]
-At \(q=2^{192}\) this yields \(m\ge\tfrac13\log(4/3)\). The proof uses the finite Gram
-identity and elementary planar separation, independently of the strip pressure and
-dynamical estimates.
+Indeed cutting a path gives submultiplicativity in \(n\), and
+reflection gives \(c_j(0)\le c_j(t)\). The hypothesis therefore
+gives geometric decay of \(u^j c_j(0)\), sufficient in the annulus
+argument even without \(u\lambda<1\). Rotate and orient the two
+paths above so that each has first displacement at least \(D_0-O(1)\).
+The same sum for pairs is bounded by
+\[
+ C_t(D_0+1)^2 e^{-2tD_0}
+ \left(\sum_{j\ge0}u^j c_j(t)\right)^2 ,
+\]
+since the number of distinct bad faces is the sum of their step
+counts. The series converges by the same submultiplicativity.
+For instance \(c_1(t)=2+6\cosh t\), giving
+\(m\ge2\operatorname{arcosh}((1/u-2)/6)\) when \(8u<1\).
 
-\clearpage
-\section*{Author contributions and AI disclosure}
-\addcontentsline{toc}{section}{Author contributions and AI disclosure}
+\appendix
+\section{A transfer bound for wired cylinders}\label{sec:transfer}
+
+For \(q\ge4\) the following alternative proof of~\eqref{eq:wired}
+also bounds the contribution of each periodic bond pattern to the trace.
+Its Gram matrix supplies the reflection estimate in Section~\ref{sec:positive}.
+
+\step{Positivity of the Gram matrix}
+All strip arguments may take \(d\ge2\) and all periodic lengths at least three. A slice
+has \(n=d\) positions, the common base and \(d-1\) interior sites in cyclic order. Use
+the basis of noncrossing partitions \(\alpha\) of these positions. Write \(|\alpha|\)
+for the number of parts, and \(\vee\) for equivalence closure, without a noncrossing
+constraint on the result. Give this basis Gram matrix
+\[
+  G_{\alpha\gamma}=q^{|\alpha\vee\gamma|-1}.
+\]
+This is positive definite for \(q\ge4\), as follows. Thicken each planar partition
+inside a disk by joining each part with a tree. Tracing the boundaries on the doubled
+endpoints gives a noncrossing matching. This is injective since following each matched
+arc and the tiny connections across the original sites recovers the parts. Gluing two
+matchings gives
+\[
+  \ell=n+2|\alpha\vee\gamma|-|\alpha|-|\gamma|
+\]
+loops. Indeed the two forests on the sphere have \(n\) vertices,
+\(2n-|\alpha|-|\gamma|\) edges and \(|\alpha\vee\gamma|\) components. The boundary count
+follows by taking a planar regular neighborhood of each component.
+
+Choose \(u>0\) with \(u^2+u^{-2}=\sqrt q\). In the Euclidean tensor space on \(2n\)
+binary indices use, for each matched pair in increasing linear order, the factor
+\(u\,|01\rangle+u^{-1}|10\rangle\), taking the product on disjoint pairs. Two matching
+tensors have inner product \((\sqrt q)^\ell\). Remove a consecutive pair in the first
+matching. If common it gives \(u^2+u^{-2}\). Otherwise contraction splices its two
+partners in the second matching with precisely the same ordered factor. For partners
+both to the left or both to the right their nesting reverses their order, and for
+partners on opposite sides they pair outward. Substituting 01 and 10 in each of these
+three arrangements gives respectively coefficients \(u,u^{-1}\) on the ordered remaining
+pair. This proves the formula by induction.
+
+The lexicographically first supported word records left and right endpoints and
+determines a noncrossing matching by the stack rule. Distinct first words give linear
+independence by triangularity. Rescaling the tensor of \(\alpha\) by
+\(q^{|\alpha|/2-n/4-1/2}\) therefore gives the positive definite Gram matrix \(G\).
+
+\step{The two transfer layers}
+Joining adjacent positions is a projection \(J\), self-adjoint because in the Gram
+formula the extra join can be put on either side. The operation \(D_i\) separating an
+interior position into a singleton with factor \(q\) if it was already singleton
+satisfies \(D_i^2=qD_i\) and is self-adjoint. In the glued count, remove the
+identification at \(i\) between the two slices, keeping the two copies as separate
+points. This gives exactly the same count whether the singleton split is done on the
+first slice or the second, with the extra isolated component accounted for by the factor
+\(q\). These operations preserve noncrossing for the indicated positions. The joins
+commute with one another and the detachments commute with one another.
+
+One transfer adds vertical edges by \(\prod_i(vI+D_i)\), with factor \((1+v)^2\) for the
+two vertical base loops, then the horizontal edges by \(\prod_e(I+vJ_e)\). A closed
+vertical edge forgets the old site and counts its cluster if finished, whereas an open
+one passes its identification on. This explains all factors.
+
+The product \(T\) of the two positive definite self-adjoint layers is similar to a
+positive definite self-adjoint matrix by taking the square root of one layer. Let its
+largest eigenvalue be \(\lambda\). Capping the initial and final rows is implemented by
+a fixed starting vector and a fixed final linear functional. Omitting the final
+horizontal layer just changes the latter. Hence \(p_{11}(d)\le\log\lambda\) by the
+operator norm bound in fixed dimension.
+
+\step{Fixed partitions of a periodic pattern}
+We check \(\Tr(T^H)\le Z_{11}(d,H)\) in the partition basis. Fix the periodic pattern of
+edge choices for these \(H\) steps. A contributing initial partition must be returned to
+itself. Ignore the base components and count \(h_0\) components winding around the
+cylinder among the others. Each such component has one connected lift in the infinite
+repetition. In fact a simple essential cycle in an annulus winds once up to sign, and
+all other vertices in the component can be joined to that cycle. A nonwinding component
+lifts to disjoint finite copies. Components attached to the base have the common base in
+the repetition.
+
+Here are details on the fixed partitions. Iterate the chosen pattern \(N\) times
+starting with a fixed partition. In the final slice, connections made without using the
+initial slice stabilize as the available past increases, since there are finitely many
+pairs and the past is nested. A final position which can reach arbitrarily far into the
+past without using the base belongs to a winding lift or to a component meeting the base
+in the full periodic extension. Within a single winding lift, all its parts reaching
+arbitrarily far into the past are joined in the half-infinite past. To see this, fix a
+lifted essential cycle repeated indefinitely and fixed finite routes to it from one
+representative of every vertex type of the component. Their translates connect every
+sufficiently far past vertex to the common past tail without leaving the half-strip. The
+same argument with routes to the base applies to a base component.
+
+Thus only the grouping of at most \(h_0\) persistent classes and the base can depend on
+the starting partition. All other final classes stabilize independently of it. Choosing
+one representative per persistent class shows that the grouping is noncrossing. The
+number of possibilities is at most the Catalan number \(C_{h_0+1}\le4^{h_0}\). For
+completeness, noncrossing matchings give balanced parenthesis words, counted by
+\(\binom{2j}j-\binom{2j}{j+1}\) by reflecting up to the first violation. The ratio of
+consecutive counts is less than four and \(C_1=1\).
+
+For any fixed partition returned to itself, the number of completed nonbase clusters per
+period is exactly the number of nonwinding nonbase components in the cylinder. Indeed
+over \(N\) periods the finite copies give \(N\) per such component up to bounded end
+errors. The winding lifts and base lifts give only bounded end errors, by the same
+finite routes to their common tails. Identifications at the initial slice change the
+count by at most \(n\). Divide by \(N\) and use the identical return each period. Thus
+the trace contribution per fixed partition is the cylinder weight divided by \(q^{h_0}\).
+Since \(4^{h_0}\le q^{h_0}\), summing proves the trace bound. Positivity of the
+eigenvalues gives the full comparison
+\[
+  e^{Hp_{11}(d)}\le\lambda^H\le\Tr(T^H)\le Z_{11}(d,H),
+\]
+as required in~\eqref{eq:wired}.
+
+\section*{Author contributions and use of AI}
+\addcontentsline{toc}{section}{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \addcontentsline{toc}{section}{References}
+
+\bibitem{af}
+D.~Aldous and J.~A.~Fill.
+\emph{Reversible Markov Chains and Random Walks on Graphs}.
+Unfinished monograph, 2002, recompiled 2014.
+\href{https://www.stat.berkeley.edu/users/aldous/RWG/book.pdf}{Online edition}.
+
+\bibitem{alexander}
+K.~S.~Alexander.
+Cube-root boundary fluctuations for droplets in random cluster models.
+\href{https://arxiv.org/abs/math/0008217}{arXiv:math/0008217}.
 
 \bibitem{beffara}
 V.~Beffara and H.~Duminil-Copin.
 The self-dual point of the two-dimensional random-cluster model is critical for \(q\ge1\).
 \emph{Probab. Theory Related Fields} \textbf{153} (2012), nos.~3--4, 511--542.
 \href{https://doi.org/10.1007/s00440-011-0353-8}{doi:10.1007/s00440-011-0353-8}.
+
+\bibitem{bs}
+A.~Blanca and A.~Sinclair.
+Dynamics for the mean-field random-cluster model.
+\emph{APPROX/RANDOM 2015}, LIPIcs \textbf{40} (2015), 528--543.
+Full version \href{https://arxiv.org/abs/1412.6180v2}{arXiv:1412.6180v2}.
+
+\bibitem{dgo1}
+M.~Dober, A.~Glazman and S.~Ott.
+Discontinuous transition in 2D Potts. I. Order-disorder interface convergence.
+\href{https://arxiv.org/abs/2502.04129v3}{arXiv:2502.04129v3}.
+
+\bibitem{dgo2}
+M.~Dober, A.~Glazman and S.~Ott.
+Discontinuous transition in 2D Potts. II. Wetting and Brownian watermelon.
+\href{https://arxiv.org/abs/2604.21669v2}{arXiv:2604.21669v2}.
 
 \bibitem{decay}
 H.~Duminil-Copin, M.~Gagnebin, M.~Harel, I.~Manolescu and V.~Tassion.
@@ -1954,6 +2769,51 @@ R.~Gheissari and E.~Lubetzky.
 Mixing times of critical two-dimensional Potts models.
 \emph{Comm. Pure Appl. Math.} \textbf{71} (2018), no.~5, 994--1046.
 \href{https://doi.org/10.1002/cpa.21718}{doi:10.1002/cpa.21718}.
+
+\bibitem{boundary}
+R.~Gheissari and E.~Lubetzky.
+The effect of boundary conditions on mixing of 2D Potts models at discontinuous phase transitions.
+\emph{Electron. J. Probab.} \textbf{23} (2018), paper no.~57, 30 pp.
+\href{https://doi.org/10.1214/18-EJP180}{doi:10.1214/18-EJP180}.
+
+\bibitem{gs}
+R.~Gheissari and A.~Sinclair.
+Spatial mixing and the random-cluster dynamics on lattices.
+\href{https://arxiv.org/abs/2207.11195}{arXiv:2207.11195}.
+
+\bibitem{gm}
+A.~Glazman and I.~Manolescu.
+Structure of Gibbs measure for planar FK-percolation and Potts models.
+\emph{Probab. Math. Phys.} \textbf{4} (2023), 209--256.
+\href{https://arxiv.org/abs/2106.02403}{arXiv:2106.02403}.
+
+\bibitem{gupta}
+S.~Gupta.
+Instantons and surface tension at a first-order transition.
+\emph{Phys. Lett. B} \textbf{325} (1994), 418--422.
+\href{https://arxiv.org/abs/hep-lat/9310001}{arXiv:hep-lat/9310001}.
+
+\bibitem{mm}
+I.~Manolescu and M.~Mohanarangan.
+The Wulff crystal of self-dual FK-percolation becomes round when approaching criticality.
+\href{https://arxiv.org/abs/2603.16318}{arXiv:2603.16318}.
+
+\bibitem{antonov}
+A.~Messager, S.~Miracle-Sol\'e, J.~Ruiz and S.~Shlosman.
+Interfaces in the Potts model. II. Antonov's rule and rigidity of the order disorder interface.
+\emph{Comm. Math. Phys.} \textbf{140} (1991), 275--290.
+
+\bibitem{ruozzi}
+N.~Ruozzi.
+Beyond log-supermodularity. Lower bounds and the Bethe partition function.
+\emph{Proc. 29th Conf. on Uncertainty in Artificial Intelligence},
+\href{https://proceedings.mlr.press/r11/ruozzi13a.html}{PMLR \textbf{R11} (2013), 618--627}.
+
+\bibitem{ullrich}
+M.~Ullrich.
+Swendsen--Wang is faster than single-bond dynamics.
+\emph{SIAM J. Discrete Math.} \textbf{28} (2014), 37--48.
+\href{https://doi.org/10.1137/120864003}{doi:10.1137/120864003}.
 
 \end{thebibliography}
 \end{document}

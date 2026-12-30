@@ -2,7 +2,7 @@ cff-version: 1.2.0
 type: software
 title: "Exact Two-Sided Spectral Gap Rate Identity for Critical Planar Potts Dynamics (q > 4)"
 message: "Please cite the preprint for the mathematical results and this software release for the finite verification code."
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-28"
 authors:
   - family-names: Wu
@@ -16,7 +16,8 @@ abstract: >-
   A standalone Python program checks finite identities and inequalities
   used in the analysis of critical planar Potts and random-cluster dynamics.
   It uses exact arithmetic for winding ranks, transfer matrices, boundary
-  wiring, spin comparisons and the survival probabilities of killed chains.
+  wiring, activation and spin comparisons, face weights and killed-chain
+  survival. The limiting results are proved analytically in the preprint.
 keywords:
   - Potts model
   - random-cluster model
